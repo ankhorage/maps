@@ -1,5 +1,11 @@
 # @ankhorage/maps
 
+## 0.2.3
+
+### Patch Changes
+
+- 1d10d9d: Upgrade the Expo Maps peer and development platform to Expo SDK 58.
+
 ## 0.2.2
 
 ### Patch Changes
