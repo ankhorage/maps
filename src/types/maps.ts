@@ -39,6 +39,8 @@ export interface MapWebConfiguration {
 }
 
 export interface MapViewProps {
+  /** Set to `false` to suppress user camera gestures and marker interaction. Defaults to `true`. */
+  readonly interactive?: boolean;
   readonly initialCamera?: MapCamera;
   readonly markers?: readonly MapMarker[];
   readonly style?: MapViewStyle;

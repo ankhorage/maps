@@ -1,12 +1,15 @@
 import { AppleMaps, GoogleMaps } from 'expo-maps';
 import type { ReactElement } from 'react';
-import { Platform } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import type { MapCamera, MapViewProps, MapViewStyle } from '../../../types/maps.js';
 import { findMapMarker } from './findMapMarker.js';
+import { toAppleMapsInteractionProps } from './toAppleMapsInteractionProps.js';
 import { toExpoCameraPosition } from './toExpoCameraPosition.js';
+import { toGoogleMapsInteractionProps } from './toGoogleMapsInteractionProps.js';
 
 const DEFAULT_NATIVE_STYLE: MapViewStyle = { flex: 1 };
+const FILL_STYLE: MapViewStyle = { width: '100%', height: '100%' };
 
 /*** Render the portable map contract through Expo Maps on iOS and Android. */
 export function MapView(props: MapViewProps): ReactElement {
@@ -24,11 +27,13 @@ export function MapView(props: MapViewProps): ReactElement {
 
 /*** Render the Apple Maps implementation from portable map props. */
 function renderAppleMap({ props, cameraProps }: NativeMapRenderProps): ReactElement {
-  const { markers = [], style, onCameraChange, onMarkerPress } = props;
-  return (
+  const { interactive, markers = [], style, onCameraChange, onMarkerPress } = props;
+  const isInteractive = interactive !== false;
+  const map = (
     <AppleMaps.View
       {...cameraProps}
-      style={style ?? DEFAULT_NATIVE_STYLE}
+      {...toAppleMapsInteractionProps(interactive)}
+      style={isInteractive ? (style ?? DEFAULT_NATIVE_STYLE) : FILL_STYLE}
       markers={markers.map(({ id, coordinate, title }) => ({
         id,
         coordinates: coordinate,
@@ -38,19 +43,30 @@ function renderAppleMap({ props, cameraProps }: NativeMapRenderProps): ReactElem
         onCameraChange?.({ camera: fromExpoCamera(event) });
       }}
       onMarkerClick={(event) => {
+        if (!isInteractive) return;
         const marker = findMapMarker(markers, event.id);
         if (marker !== undefined) onMarkerPress?.({ marker });
       }}
     />
   );
+
+  // Expo Maps 58 exposes no Apple Maps camera-gesture switch, so touches are withheld at the React
+  // Native view boundary instead.
+  if (isInteractive) return map;
+  return (
+    <View pointerEvents="none" style={style ?? DEFAULT_NATIVE_STYLE}>
+      {map}
+    </View>
+  );
 }
 
 /*** Render the Google Maps implementation from portable map props. */
 function renderGoogleMap({ props, cameraProps }: NativeMapRenderProps): ReactElement {
-  const { markers = [], style, onCameraChange, onMarkerPress } = props;
+  const { interactive, markers = [], style, onCameraChange, onMarkerPress } = props;
   return (
     <GoogleMaps.View
       {...cameraProps}
+      {...toGoogleMapsInteractionProps(interactive)}
       style={style ?? DEFAULT_NATIVE_STYLE}
       markers={markers.map(({ id, coordinate, title, description }) => ({
         id,
@@ -62,6 +78,7 @@ function renderGoogleMap({ props, cameraProps }: NativeMapRenderProps): ReactEle
         onCameraChange?.({ camera: fromExpoCamera(event) });
       }}
       onMarkerClick={(event) => {
+        if (interactive === false) return;
         const marker = findMapMarker(markers, event.id);
         if (marker !== undefined) onMarkerPress?.({ marker });
       }}
