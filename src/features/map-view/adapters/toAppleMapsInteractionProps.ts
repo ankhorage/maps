@@ -1,14 +1,11 @@
-/*** Map the portable `interactive` flag into the Apple Maps controls and selection settings that Expo Maps exposes. Camera gestures cannot be switched off through Expo Maps, so the native adapter withholds touches with a stable wrapper view instead. */
-export function toAppleMapsInteractionProps(interactive: boolean | undefined):
-  | Record<string, never>
-  | {
-      readonly uiSettings: { readonly togglePitchEnabled: false };
-      readonly properties: { readonly selectionEnabled: false };
-    } {
-  if (interactive !== false) return {};
-
+/*** Map the portable `interactive` flag into Apple Maps settings. Expo Maps retains omitted SwiftUI view props after an update, so enabled settings are sent explicitly to restore its defaults after interaction is re-enabled. Camera gestures still require the stable React Native wrapper boundary. */
+export function toAppleMapsInteractionProps(interactive: boolean | undefined): {
+  readonly uiSettings: { readonly togglePitchEnabled: boolean };
+  readonly properties: { readonly selectionEnabled: boolean };
+} {
+  const isInteractive = interactive !== false;
   return {
-    uiSettings: { togglePitchEnabled: false },
-    properties: { selectionEnabled: false },
+    uiSettings: { togglePitchEnabled: isInteractive },
+    properties: { selectionEnabled: isInteractive },
   };
 }

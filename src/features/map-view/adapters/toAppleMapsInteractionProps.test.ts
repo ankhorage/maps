@@ -3,9 +3,14 @@ import { describe, expect, test } from 'bun:test';
 import { toAppleMapsInteractionProps } from './toAppleMapsInteractionProps.js';
 
 describe('toAppleMapsInteractionProps', () => {
-  test('leaves provider defaults untouched unless interaction is disabled', () => {
-    expect(toAppleMapsInteractionProps(undefined)).toEqual({});
-    expect(toAppleMapsInteractionProps(true)).toEqual({});
+  test('restores Expo Maps defaults when interaction is enabled', () => {
+    const defaults = {
+      uiSettings: { togglePitchEnabled: true },
+      properties: { selectionEnabled: true },
+    };
+
+    expect(toAppleMapsInteractionProps(undefined)).toEqual(defaults);
+    expect(toAppleMapsInteractionProps(true)).toEqual(defaults);
   });
 
   test('disables pitch toggling and selection', () => {

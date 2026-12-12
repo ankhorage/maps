@@ -4,6 +4,7 @@ import { Platform, View } from 'react-native';
 
 import type { MapCamera, MapViewProps, MapViewStyle } from '../../../types/maps.js';
 import { findMapMarker } from './findMapMarker.js';
+import { toAppleMapsContainerProps } from './toAppleMapsContainerProps.js';
 import { toAppleMapsInteractionProps } from './toAppleMapsInteractionProps.js';
 import { toExpoCameraPosition } from './toExpoCameraPosition.js';
 import { toGoogleMapsInteractionProps } from './toGoogleMapsInteractionProps.js';
@@ -33,7 +34,7 @@ function renderAppleMap({ props, cameraProps }: NativeMapRenderProps): ReactElem
   // Expo Maps 58 exposes no Apple Maps camera-gesture switch, so touches are withheld at the React
   // Native view boundary while interaction is disabled. This is not verified on iOS hardware.
   return (
-    <View pointerEvents={isInteractive ? 'auto' : 'none'} style={style ?? DEFAULT_NATIVE_STYLE}>
+    <View {...toAppleMapsContainerProps(interactive, style)}>
       <AppleMaps.View
         {...cameraProps}
         {...toAppleMapsInteractionProps(interactive)}
