@@ -18,6 +18,7 @@ describe('toGoogleMapsInteractionProps', () => {
         tiltGesturesEnabled: false,
         zoomControlsEnabled: false,
         mapToolbarEnabled: false,
+        compassEnabled: false,
       },
       properties: { selectionEnabled: false },
     });

@@ -25,37 +25,33 @@ export function MapView(props: MapViewProps): ReactElement {
   throw new Error('@ankhorage/maps native MapView supports only iOS and Android.');
 }
 
-/*** Render the Apple Maps implementation from portable map props. */
+/*** Render the Apple Maps implementation from portable map props. The wrapper `View` is always present so changing `interactive` updates `pointerEvents` instead of remounting the native map. */
 function renderAppleMap({ props, cameraProps }: NativeMapRenderProps): ReactElement {
   const { interactive, markers = [], style, onCameraChange, onMarkerPress } = props;
   const isInteractive = interactive !== false;
-  const map = (
-    <AppleMaps.View
-      {...cameraProps}
-      {...toAppleMapsInteractionProps(interactive)}
-      style={isInteractive ? (style ?? DEFAULT_NATIVE_STYLE) : FILL_STYLE}
-      markers={markers.map(({ id, coordinate, title }) => ({
-        id,
-        coordinates: coordinate,
-        ...(title === undefined ? {} : { title }),
-      }))}
-      onCameraMove={(event) => {
-        onCameraChange?.({ camera: fromExpoCamera(event) });
-      }}
-      onMarkerClick={(event) => {
-        if (!isInteractive) return;
-        const marker = findMapMarker(markers, event.id);
-        if (marker !== undefined) onMarkerPress?.({ marker });
-      }}
-    />
-  );
 
   // Expo Maps 58 exposes no Apple Maps camera-gesture switch, so touches are withheld at the React
-  // Native view boundary instead.
-  if (isInteractive) return map;
+  // Native view boundary while interaction is disabled. This is not verified on iOS hardware.
   return (
-    <View pointerEvents="none" style={style ?? DEFAULT_NATIVE_STYLE}>
-      {map}
+    <View pointerEvents={isInteractive ? 'auto' : 'none'} style={style ?? DEFAULT_NATIVE_STYLE}>
+      <AppleMaps.View
+        {...cameraProps}
+        {...toAppleMapsInteractionProps(interactive)}
+        style={FILL_STYLE}
+        markers={markers.map(({ id, coordinate, title }) => ({
+          id,
+          coordinates: coordinate,
+          ...(title === undefined ? {} : { title }),
+        }))}
+        onCameraMove={(event) => {
+          onCameraChange?.({ camera: fromExpoCamera(event) });
+        }}
+        onMarkerClick={(event) => {
+          if (!isInteractive) return;
+          const marker = findMapMarker(markers, event.id);
+          if (marker !== undefined) onMarkerPress?.({ marker });
+        }}
+      />
     </View>
   );
 }
