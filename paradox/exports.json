@@ -277,7 +277,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 54,
+      "line": 61,
       "column": 1
     },
     "exportPaths": [
@@ -317,7 +317,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 50,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -377,7 +377,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 52,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [
@@ -419,6 +419,13 @@
         "name": "initialCamera",
         "kind": "property",
         "type": "MapCamera",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "interactive",
+        "kind": "property",
+        "type": "boolean",
         "required": false,
         "description": null
       },

@@ -91,7 +91,7 @@ Source: `src/types/maps.ts:24:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:54:1`
+Source: `src/types/maps.ts:61:1`
 
 ### Members
 
@@ -104,7 +104,7 @@ Source: `src/types/maps.ts:54:1`
 
 Kind: `unknown`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:50:1`
+Source: `src/types/maps.ts:57:1`
 
 ## MapView
 
@@ -124,7 +124,7 @@ Reject rendering when the host did not select a browser or React Native package 
 
 Kind: `unknown`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:52:1`
+Source: `src/types/maps.ts:59:1`
 
 ## MapViewProps
 
@@ -137,6 +137,7 @@ Source: `src/types/maps.ts:41:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | initialCamera | property | `MapCamera` | no |  |
+| interactive | property | `boolean` | no |  |
 | markers | property | `readonly MapMarker[]` | no |  |
 | onCameraChange | property | `(event: MapCameraChangeEvent) => void` | no |  |
 | onMarkerPress | property | `(event: MapMarkerPressEvent) => void` | no |  |
