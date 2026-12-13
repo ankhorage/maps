@@ -39,6 +39,13 @@ export interface MapWebConfiguration {
 }
 
 export interface MapViewProps {
+  /**
+   * Set to `false` to suppress user camera gestures and marker interaction. Defaults to `true`.
+   * The value can change after mount without remounting the map. On iOS, Expo Maps has no Apple Maps
+   * camera-gesture setting, so touches are blocked at the React Native view boundary; that behavior
+   * has not been verified on an iOS device or simulator.
+   */
+  readonly interactive?: boolean;
   readonly initialCamera?: MapCamera;
   readonly markers?: readonly MapMarker[];
   readonly style?: MapViewStyle;
