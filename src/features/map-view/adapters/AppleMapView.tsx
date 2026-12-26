@@ -8,6 +8,7 @@ import { fromExpoCamera } from './fromExpoCamera.js';
 import { toAppleMapsContainerProps } from './toAppleMapsContainerProps.js';
 import { toAppleMapsInteractionProps } from './toAppleMapsInteractionProps.js';
 import { toAppleMapsMarkerProps } from './toAppleMapsMarkerProps.js';
+import { toAppleMapsOverlays } from './toAppleMapsOverlays.js';
 import { toExpoCameraPosition } from './toExpoCameraPosition.js';
 import { useCameraTarget } from './useCameraTarget.js';
 
@@ -15,7 +16,15 @@ const FILL_STYLE: MapViewStyle = { width: '100%', height: '100%' };
 
 /*** Render the Apple Maps implementation from portable map props. The wrapper `View` is always present so changing `interactive` updates `pointerEvents` instead of remounting the native map. */
 export function AppleMapView(props: MapViewProps): ReactElement {
-  const { interactive, markers = [], style, onCameraChange, onMarkerPress } = props;
+  const {
+    interactive,
+    markers = [],
+    polygons = [],
+    polylines = [],
+    style,
+    onCameraChange,
+    onMarkerPress,
+  } = props;
   const isInteractive = interactive !== false;
   const mapRef = useRef<AppleMaps.MapView>(null);
   const [cameraPosition] = useState(() =>
@@ -43,6 +52,7 @@ export function AppleMapView(props: MapViewProps): ReactElement {
         {...(cameraPosition === undefined ? {} : { cameraPosition })}
         {...toAppleMapsInteractionProps(interactive)}
         {...toAppleMapsMarkerProps(markers, props.selectedMarkerId, props.native)}
+        {...toAppleMapsOverlays(polygons, polylines)}
         style={FILL_STYLE}
         onCameraMove={(event) => {
           onCameraChange?.({ camera: fromExpoCamera(event) });
