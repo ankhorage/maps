@@ -1,3 +1,5 @@
+import type { SharedRefType } from 'expo';
+
 export interface MapCoordinate {
   readonly latitude: number;
   readonly longitude: number;
@@ -15,6 +17,37 @@ export interface MapMarker {
   readonly coordinate: MapCoordinate;
   readonly title?: string;
   readonly description?: string;
+  /** Custom artwork for this marker. Markers without it use the provider's default pin. */
+  readonly appearance?: MapMarkerAppearance;
+}
+
+/**
+ * Provider-independent marker artwork. The symbol and colors are part of the images, so every
+ * provider renders them identically. Images must be square; they are displayed at 50×50
+ * density-independent points.
+ */
+export interface MapMarkerAppearance {
+  readonly imageUri: string;
+  /** Shown instead of `imageUri` while the marker is the `selectedMarkerId`. */
+  readonly selectedImageUri: string;
+  /** Point of the image placed on the coordinate. Defaults to the bottom center. */
+  readonly anchor?: MapMarkerAnchor;
+}
+
+/** Normalized image point: `(0, 0)` is the top-left corner and `(1, 1)` the bottom-right one. */
+export interface MapMarkerAnchor {
+  readonly x: number;
+  readonly y: number;
+}
+
+/**
+ * A request to move the camera after mount. It is applied once each time `requestId` changes, so
+ * user gestures are never overridden and the same place can be targeted again with a new id.
+ */
+export interface MapCameraTarget {
+  readonly requestId: string | number;
+  readonly center: MapCoordinate;
+  readonly zoom: number;
 }
 
 export interface MapCameraChangeEvent {
@@ -38,6 +71,17 @@ export interface MapWebConfiguration {
   readonly workerUrl: string;
 }
 
+/** Host-owned resources required by the native providers. */
+export interface MapNativeConfiguration {
+  /**
+   * Loaded native images keyed by the URI used in marker appearances, for example from
+   * `Image.loadAsync` of `expo-image`. Apple Maps scales each image to 50×50 points. Google Maps
+   * draws the bitmap at its pixel size, so load it at 50 × the device pixel ratio. A marker whose
+   * current image is not in this record yet is not drawn until it is.
+   */
+  readonly markerImages: Readonly<Record<string, SharedRefType<'image'>>>;
+}
+
 export interface MapViewProps {
   /**
    * Set to `false` to suppress user camera gestures and marker interaction. Defaults to `true`.
@@ -48,6 +92,15 @@ export interface MapViewProps {
   readonly interactive?: boolean;
   readonly initialCamera?: MapCamera;
   readonly markers?: readonly MapMarker[];
+  /** Marker drawn with its `selectedImageUri`. The host usually updates it from `onMarkerPress`. */
+  readonly selectedMarkerId?: string;
+  /**
+   * Recenter the mounted map. Apple Maps also resets bearing and pitch to a flat north-up view;
+   * Google Maps and MapLibre keep the current ones.
+   */
+  readonly cameraTarget?: MapCameraTarget;
+  /** Required on iOS and Android when any marker has an `appearance`. */
+  readonly native?: MapNativeConfiguration;
   readonly style?: MapViewStyle;
   readonly web?: MapWebConfiguration;
   readonly onCameraChange?: (event: MapCameraChangeEvent) => void;
