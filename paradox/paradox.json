@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.3.0",
+      "value": "v0.4.0",
       "color": "cb3837"
     },
     {
@@ -73,6 +73,23 @@
   ],
   "modules": [
     {
+      "path": "src/features/map-view/adapters/AppleMapView.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/findMapMarker.ts",
+        "src/features/map-view/adapters/fromExpoCamera.ts",
+        "src/features/map-view/adapters/toAppleMapsContainerProps.ts",
+        "src/features/map-view/adapters/toAppleMapsInteractionProps.ts",
+        "src/features/map-view/adapters/toAppleMapsMarkerProps.ts",
+        "src/features/map-view/adapters/toExpoCameraPosition.ts",
+        "src/features/map-view/adapters/useCameraTarget.ts",
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "AppleMapView"
+      ]
+    },
+    {
       "path": "src/features/map-view/adapters/findMapMarker.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -91,14 +108,37 @@
       ]
     },
     {
-      "path": "src/features/map-view/adapters/MapView.native.tsx",
+      "path": "src/features/map-view/adapters/fromExpoCamera.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "fromExpoCamera"
+      ]
+    },
+    {
+      "path": "src/features/map-view/adapters/GoogleMapView.tsx",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/map-view/adapters/findMapMarker.ts",
-        "src/features/map-view/adapters/toAppleMapsContainerProps.ts",
-        "src/features/map-view/adapters/toAppleMapsInteractionProps.ts",
+        "src/features/map-view/adapters/fromExpoCamera.ts",
         "src/features/map-view/adapters/toExpoCameraPosition.ts",
         "src/features/map-view/adapters/toGoogleMapsInteractionProps.ts",
+        "src/features/map-view/adapters/toGoogleMapsMarkers.ts",
+        "src/features/map-view/adapters/useCameraTarget.ts",
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "GoogleMapView"
+      ]
+    },
+    {
+      "path": "src/features/map-view/adapters/MapView.native.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/AppleMapView.tsx",
+        "src/features/map-view/adapters/GoogleMapView.tsx",
         "src/types/maps.ts"
       ],
       "exports": [
@@ -110,7 +150,8 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/map-view/adapters/toMapLibreInteractionProps.ts",
-        "src/features/map-view/adapters/toMapLibreViewState.ts",
+        "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
+        "src/features/map-view/adapters/useMapLibreCamera.ts",
         "src/types/maps.ts"
       ],
       "exports": [
@@ -152,6 +193,25 @@
       ]
     },
     {
+      "path": "src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/toAppleMapsMarkerProps.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/domain/resolveMarkerArtwork.ts",
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "toAppleMapsMarkerProps"
+      ]
+    },
+    {
       "path": "src/features/map-view/adapters/toExpoCameraPosition.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -186,6 +246,25 @@
       ]
     },
     {
+      "path": "src/features/map-view/adapters/toGoogleMapsMarkers.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/toGoogleMapsMarkers.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/map-view/adapters/toGoogleMapsMarkers.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/domain/resolveMarkerArtwork.ts",
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "toGoogleMapsMarkers"
+      ]
+    },
+    {
       "path": "src/features/map-view/adapters/toMapLibreInteractionProps.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -199,6 +278,26 @@
       "dependencies": [],
       "exports": [
         "toMapLibreInteractionProps"
+      ]
+    },
+    {
+      "path": "src/features/map-view/adapters/toMapLibreMarkerProps.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/toMapLibreMarkerProps.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/constants/markers.ts",
+        "src/features/map-view/domain/resolveMarkerArtwork.ts",
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "toMapLibreMarkerProps"
       ]
     },
     {
@@ -220,6 +319,37 @@
       ]
     },
     {
+      "path": "src/features/map-view/adapters/useCameraTarget.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/domain/applyCameraTarget.ts",
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "useCameraTarget"
+      ]
+    },
+    {
+      "path": "src/features/map-view/adapters/useMapLibreCamera.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/toMapLibreViewState.ts",
+        "src/features/map-view/adapters/useCameraTarget.ts",
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "useMapLibreCamera"
+      ]
+    },
+    {
+      "path": "src/features/map-view/constants/markers.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "MARKER_IMAGE_SIZE"
+      ]
+    },
+    {
       "path": "src/features/map-view/defineMapsAdapter.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -227,6 +357,43 @@
       ],
       "exports": [
         "defineMapsAdapter"
+      ]
+    },
+    {
+      "path": "src/features/map-view/domain/applyCameraTarget.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/domain/applyCameraTarget.ts",
+        "src/types/maps.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/map-view/domain/applyCameraTarget.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "applyCameraTarget"
+      ]
+    },
+    {
+      "path": "src/features/map-view/domain/resolveMarkerArtwork.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/domain/resolveMarkerArtwork.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/map-view/domain/resolveMarkerArtwork.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "resolveMarkerArtwork"
       ]
     },
     {
@@ -247,10 +414,14 @@
         "defineMapsAdapter",
         "MapCamera",
         "MapCameraChangeEvent",
+        "MapCameraTarget",
         "MapCoordinate",
         "MapDimension",
         "MapMarker",
+        "MapMarkerAnchor",
+        "MapMarkerAppearance",
         "MapMarkerPressEvent",
+        "MapNativeConfiguration",
         "MapsAdapter",
         "MapsPlatform",
         "MapView",
@@ -276,10 +447,14 @@
         "defineMapsAdapter",
         "MapCamera",
         "MapCameraChangeEvent",
+        "MapCameraTarget",
         "MapCoordinate",
         "MapDimension",
         "MapMarker",
+        "MapMarkerAnchor",
+        "MapMarkerAppearance",
         "MapMarkerPressEvent",
+        "MapNativeConfiguration",
         "MapsAdapter",
         "MapsPlatform",
         "MapView",
@@ -297,10 +472,14 @@
         "defineMapsAdapter",
         "MapCamera",
         "MapCameraChangeEvent",
+        "MapCameraTarget",
         "MapCoordinate",
         "MapDimension",
         "MapMarker",
+        "MapMarkerAnchor",
+        "MapMarkerAppearance",
         "MapMarkerPressEvent",
+        "MapNativeConfiguration",
         "MapsAdapter",
         "MapsPlatform",
         "MapView",
@@ -323,10 +502,14 @@
       "exports": [
         "MapCamera",
         "MapCameraChangeEvent",
+        "MapCameraTarget",
         "MapCoordinate",
         "MapDimension",
         "MapMarker",
+        "MapMarkerAnchor",
+        "MapMarkerAppearance",
         "MapMarkerPressEvent",
+        "MapNativeConfiguration",
         "MapsAdapter",
         "MapsPlatform",
         "MapViewComponent",
@@ -386,7 +569,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 6,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -439,7 +622,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 20,
+        "line": 53,
         "column": 1
       },
       "exportPaths": [
@@ -461,6 +644,52 @@
       "structuredRows": []
     },
     {
+      "name": "MapCameraTarget",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/maps.ts",
+      "sourceLocation": {
+        "filePath": "src/types/maps.ts",
+        "line": 47,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MapCoordinate"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "center",
+          "kind": "property",
+          "type": "MapCoordinate",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "requestId",
+          "kind": "property",
+          "type": "string | number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "zoom",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "MapCoordinate",
       "title": null,
       "description": null,
@@ -471,7 +700,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 1,
+        "line": 3,
         "column": 1
       },
       "exportPaths": [
@@ -508,7 +737,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 28,
+        "line": 61,
         "column": 1
       },
       "exportPaths": [
@@ -530,17 +759,25 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 13,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
-        "MapCoordinate"
+        "MapCoordinate",
+        "MapMarkerAppearance"
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "appearance",
+          "kind": "property",
+          "type": "MapMarkerAppearance",
+          "required": false,
+          "description": null
+        },
         {
           "name": "coordinate",
           "kind": "property",
@@ -573,6 +810,89 @@
       "structuredRows": []
     },
     {
+      "name": "MapMarkerAnchor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/maps.ts",
+      "sourceLocation": {
+        "filePath": "src/types/maps.ts",
+        "line": 38,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "x",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "y",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MapMarkerAppearance",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/maps.ts",
+      "sourceLocation": {
+        "filePath": "src/types/maps.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MapMarkerAnchor"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "anchor",
+          "kind": "property",
+          "type": "MapMarkerAnchor",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "imageUri",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "selectedImageUri",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "MapMarkerPressEvent",
       "title": null,
       "description": null,
@@ -583,7 +903,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 24,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -605,6 +925,36 @@
       "structuredRows": []
     },
     {
+      "name": "MapNativeConfiguration",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/maps.ts",
+      "sourceLocation": {
+        "filePath": "src/types/maps.ts",
+        "line": 75,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "markerImages",
+          "kind": "property",
+          "type": "Readonly<Record<string, SharedRefType<\"image\", Record<never, never>>>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "MapsAdapter",
       "title": null,
       "description": null,
@@ -615,7 +965,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 61,
+        "line": 114,
         "column": 1
       },
       "exportPaths": [
@@ -655,7 +1005,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 57,
+        "line": 110,
         "column": 1
       },
       "exportPaths": [
@@ -715,7 +1065,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 59,
+        "line": 112,
         "column": 1
       },
       "exportPaths": [
@@ -737,7 +1087,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 41,
+        "line": 85,
         "column": 1
       },
       "exportPaths": [
@@ -746,13 +1096,22 @@
       "relatedSymbols": [
         "MapCamera",
         "MapCameraChangeEvent",
+        "MapCameraTarget",
         "MapMarker",
         "MapMarkerPressEvent",
+        "MapNativeConfiguration",
         "MapViewStyle",
         "MapWebConfiguration"
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "cameraTarget",
+          "kind": "property",
+          "type": "MapCameraTarget",
+          "required": false,
+          "description": null
+        },
         {
           "name": "initialCamera",
           "kind": "property",
@@ -775,6 +1134,13 @@
           "description": null
         },
         {
+          "name": "native",
+          "kind": "property",
+          "type": "MapNativeConfiguration",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onCameraChange",
           "kind": "property",
           "type": "(event: MapCameraChangeEvent) => void",
@@ -785,6 +1151,13 @@
           "name": "onMarkerPress",
           "kind": "property",
           "type": "(event: MapMarkerPressEvent) => void",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectedMarkerId",
+          "kind": "property",
+          "type": "string",
           "required": false,
           "description": null
         },
@@ -816,7 +1189,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 30,
+        "line": 63,
         "column": 1
       },
       "exportPaths": [
@@ -862,7 +1235,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 36,
+        "line": 69,
         "column": 1
       },
       "exportPaths": [
@@ -892,6 +1265,28 @@
   "components": [],
   "sourceFunctions": [
     {
+      "name": "AppleMapView",
+      "description": "Render the Apple Maps implementation from portable map props. The wrapper `View` is always present so changing `interactive` updates `pointerEvents` instead of remounting the native map.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/AppleMapView.tsx",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "pressMarker",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/AppleMapView.tsx",
+        "line": 31,
+        "column": 9
+      }
+    },
+    {
       "name": "findMapMarker",
       "description": "Resolve a portable marker by provider-emitted identifier.",
       "see": [],
@@ -903,46 +1298,35 @@
       }
     },
     {
+      "name": "fromExpoCamera",
+      "description": "Normalize an Expo Maps camera event into the portable map camera contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/fromExpoCamera.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "GoogleMapView",
+      "description": "Render the Google Maps implementation from portable map props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
       "name": "MapView",
       "description": "Render the portable map contract through Expo Maps on iOS and Android.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/MapView.native.tsx",
-        "line": 16,
-        "column": 1
-      }
-    },
-    {
-      "name": "renderAppleMap",
-      "description": "Render the Apple Maps implementation from portable map props. The wrapper `View` is always present so changing `interactive` updates `pointerEvents` instead of remounting the native map.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/map-view/adapters/MapView.native.tsx",
-        "line": 30,
-        "column": 1
-      }
-    },
-    {
-      "name": "renderGoogleMap",
-      "description": "Render the Google Maps implementation from portable map props.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/map-view/adapters/MapView.native.tsx",
-        "line": 61,
-        "column": 1
-      }
-    },
-    {
-      "name": "fromExpoCamera",
-      "description": "Normalize an Expo Maps camera event into the portable map camera contract.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/map-view/adapters/MapView.native.tsx",
-        "line": 87,
+        "line": 9,
         "column": 1
       }
     },
@@ -953,7 +1337,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/MapView.web.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -964,7 +1348,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/MapView.web.tsx",
-        "line": 61,
+        "line": 66,
         "column": 1
       }
     },
@@ -991,6 +1375,17 @@
       }
     },
     {
+      "name": "toAppleMapsMarkerProps",
+      "description": "Split portable markers into Apple Maps default markers and custom-artwork annotations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "toExpoCameraPosition",
       "description": "Map the portable camera into the subset supported by Expo Maps initial camera positioning.",
       "see": [],
@@ -1013,6 +1408,17 @@
       }
     },
     {
+      "name": "toGoogleMapsMarkers",
+      "description": "Map portable markers, including custom artwork, into Google Maps markers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/toGoogleMapsMarkers.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "toMapLibreInteractionProps",
       "description": "Map the portable `interactive` flag into MapLibre's reactive input-handler properties, which can be toggled after mount without recreating the map. Interactive maps keep the provider defaults.",
       "see": [],
@@ -1020,6 +1426,17 @@
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/toMapLibreInteractionProps.ts",
         "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "toMapLibreMarkerProps",
+      "description": "Map a portable marker into MapLibre marker placement and optional image artwork. The key changes between default and custom markers because MapLibre fixes the element and anchor at construction.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -1035,6 +1452,28 @@
       }
     },
     {
+      "name": "useCameraTarget",
+      "description": "Move a mounted map once per new camera target. A target present at mount is expected to be part of the initial camera. The returned function retries a pending target.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/useCameraTarget.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "useMapLibreCamera",
+      "description": "Bind the portable initial camera and camera target to a MapLibre map.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/useMapLibreCamera.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
       "name": "defineMapsAdapter",
       "description": "Define one platform implementation against the canonical Maps adapter contract.",
       "see": [],
@@ -1042,6 +1481,39 @@
       "sourceLocation": {
         "filePath": "src/features/map-view/defineMapsAdapter.ts",
         "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "apply",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/domain/applyCameraTarget.test.ts",
+        "line": 11,
+        "column": 11
+      }
+    },
+    {
+      "name": "applyCameraTarget",
+      "description": "Apply a camera target that has not been applied yet and return the id of the last applied one. `apply` returns `false` while the map cannot move, which leaves the target pending.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/domain/applyCameraTarget.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveMarkerArtwork",
+      "description": "Select the image and anchor a marker currently presents, or `undefined` for a default pin.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/domain/resolveMarkerArtwork.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -1149,6 +1621,46 @@
         "sourcePath": "src/features/map-view/MapView.ts"
       },
       {
+        "fromPath": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/findMapMarker.ts",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/fromExpoCamera.ts",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/toAppleMapsContainerProps.ts",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/toAppleMapsInteractionProps.ts",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/toExpoCameraPosition.ts",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/useCameraTarget.ts",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
         "fromPath": "src/features/map-view/adapters/findMapMarker.test.ts",
         "toPath": "src/features/map-view/adapters/findMapMarker.ts",
         "sourcePath": "src/features/map-view/adapters/findMapMarker.test.ts"
@@ -1159,33 +1671,58 @@
         "sourcePath": "src/features/map-view/adapters/findMapMarker.ts"
       },
       {
+        "fromPath": "src/features/map-view/adapters/fromExpoCamera.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/fromExpoCamera.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/findMapMarker.ts",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/fromExpoCamera.ts",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/toExpoCameraPosition.ts",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/toGoogleMapsInteractionProps.ts",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/toGoogleMapsMarkers.ts",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/useCameraTarget.ts",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
         "fromPath": "src/features/map-view/adapters/MapView.native.tsx",
         "toPath": "src/types/maps.ts",
         "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
       },
       {
         "fromPath": "src/features/map-view/adapters/MapView.native.tsx",
-        "toPath": "src/features/map-view/adapters/findMapMarker.ts",
+        "toPath": "src/features/map-view/adapters/AppleMapView.tsx",
         "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
       },
       {
         "fromPath": "src/features/map-view/adapters/MapView.native.tsx",
-        "toPath": "src/features/map-view/adapters/toAppleMapsContainerProps.ts",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
-      },
-      {
-        "fromPath": "src/features/map-view/adapters/MapView.native.tsx",
-        "toPath": "src/features/map-view/adapters/toAppleMapsInteractionProps.ts",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
-      },
-      {
-        "fromPath": "src/features/map-view/adapters/MapView.native.tsx",
-        "toPath": "src/features/map-view/adapters/toExpoCameraPosition.ts",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
-      },
-      {
-        "fromPath": "src/features/map-view/adapters/MapView.native.tsx",
-        "toPath": "src/features/map-view/adapters/toGoogleMapsInteractionProps.ts",
+        "toPath": "src/features/map-view/adapters/GoogleMapView.tsx",
         "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
       },
       {
@@ -1200,7 +1737,12 @@
       },
       {
         "fromPath": "src/features/map-view/adapters/MapView.web.tsx",
-        "toPath": "src/features/map-view/adapters/toMapLibreViewState.ts",
+        "toPath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
+        "sourcePath": "src/features/map-view/adapters/MapView.web.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/MapView.web.tsx",
+        "toPath": "src/features/map-view/adapters/useMapLibreCamera.ts",
         "sourcePath": "src/features/map-view/adapters/MapView.web.tsx"
       },
       {
@@ -1219,6 +1761,21 @@
         "sourcePath": "src/features/map-view/adapters/toAppleMapsInteractionProps.test.ts"
       },
       {
+        "fromPath": "src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts",
+        "toPath": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts",
+        "toPath": "src/features/map-view/domain/resolveMarkerArtwork.ts",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts"
+      },
+      {
         "fromPath": "src/features/map-view/adapters/toExpoCameraPosition.test.ts",
         "toPath": "src/features/map-view/adapters/toExpoCameraPosition.ts",
         "sourcePath": "src/features/map-view/adapters/toExpoCameraPosition.test.ts"
@@ -1234,9 +1791,44 @@
         "sourcePath": "src/features/map-view/adapters/toGoogleMapsInteractionProps.test.ts"
       },
       {
+        "fromPath": "src/features/map-view/adapters/toGoogleMapsMarkers.test.ts",
+        "toPath": "src/features/map-view/adapters/toGoogleMapsMarkers.ts",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsMarkers.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toGoogleMapsMarkers.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsMarkers.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toGoogleMapsMarkers.ts",
+        "toPath": "src/features/map-view/domain/resolveMarkerArtwork.ts",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsMarkers.ts"
+      },
+      {
         "fromPath": "src/features/map-view/adapters/toMapLibreInteractionProps.test.ts",
         "toPath": "src/features/map-view/adapters/toMapLibreInteractionProps.ts",
         "sourcePath": "src/features/map-view/adapters/toMapLibreInteractionProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toMapLibreMarkerProps.test.ts",
+        "toPath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
+        "sourcePath": "src/features/map-view/adapters/toMapLibreMarkerProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
+        "toPath": "src/features/map-view/constants/markers.ts",
+        "sourcePath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
+        "toPath": "src/features/map-view/domain/resolveMarkerArtwork.ts",
+        "sourcePath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts"
       },
       {
         "fromPath": "src/features/map-view/adapters/toMapLibreViewState.test.ts",
@@ -1247,6 +1839,56 @@
         "fromPath": "src/features/map-view/adapters/toMapLibreViewState.ts",
         "toPath": "src/types/maps.ts",
         "sourcePath": "src/features/map-view/adapters/toMapLibreViewState.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/useCameraTarget.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/useCameraTarget.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/useCameraTarget.ts",
+        "toPath": "src/features/map-view/domain/applyCameraTarget.ts",
+        "sourcePath": "src/features/map-view/adapters/useCameraTarget.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/useMapLibreCamera.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/useMapLibreCamera.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/useMapLibreCamera.ts",
+        "toPath": "src/features/map-view/adapters/toMapLibreViewState.ts",
+        "sourcePath": "src/features/map-view/adapters/useMapLibreCamera.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/useMapLibreCamera.ts",
+        "toPath": "src/features/map-view/adapters/useCameraTarget.ts",
+        "sourcePath": "src/features/map-view/adapters/useMapLibreCamera.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/domain/applyCameraTarget.test.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/domain/applyCameraTarget.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/domain/applyCameraTarget.test.ts",
+        "toPath": "src/features/map-view/domain/applyCameraTarget.ts",
+        "sourcePath": "src/features/map-view/domain/applyCameraTarget.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/domain/applyCameraTarget.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/domain/applyCameraTarget.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/domain/resolveMarkerArtwork.test.ts",
+        "toPath": "src/features/map-view/domain/resolveMarkerArtwork.ts",
+        "sourcePath": "src/features/map-view/domain/resolveMarkerArtwork.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/domain/resolveMarkerArtwork.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/domain/resolveMarkerArtwork.ts"
       }
     ],
     "calls": [
@@ -1299,6 +1941,84 @@
         "sourcePath": "src/packageContract.test.ts"
       },
       {
+        "fromSymbol": "AppleMapView",
+        "toSymbol": "useRef",
+        "callExpression": "useRef",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "AppleMapView",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toSymbol": "toExpoCameraPosition",
+        "callExpression": "toExpoCameraPosition",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "AppleMapView",
+        "toSymbol": "useCallback",
+        "callExpression": "useCallback",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "AppleMapView",
+        "toSymbol": "useCameraTarget",
+        "callExpression": "useCameraTarget",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "pressMarker",
+        "toSymbol": "findMapMarker",
+        "callExpression": "findMapMarker",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "pressMarker",
+        "toSymbol": "onMarkerPress",
+        "callExpression": "onMarkerPress",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "AppleMapView",
+        "toSymbol": "toAppleMapsContainerProps",
+        "callExpression": "toAppleMapsContainerProps",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "AppleMapView",
+        "toSymbol": "toAppleMapsInteractionProps",
+        "callExpression": "toAppleMapsInteractionProps",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "AppleMapView",
+        "toSymbol": "toAppleMapsMarkerProps",
+        "callExpression": "toAppleMapsMarkerProps",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toSymbol": "onCameraChange",
+        "callExpression": "onCameraChange",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toSymbol": "fromExpoCamera",
+        "callExpression": "fromExpoCamera",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toSymbol": "pressMarker",
+        "callExpression": "pressMarker",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
         "fromSymbol": "src/features/map-view/adapters/findMapMarker.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -1323,69 +2043,75 @@
         "sourcePath": "src/features/map-view/adapters/findMapMarker.test.ts"
       },
       {
-        "fromSymbol": "MapView",
+        "fromSymbol": "GoogleMapView",
+        "toSymbol": "useRef",
+        "callExpression": "useRef",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromSymbol": "GoogleMapView",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/GoogleMapView.tsx",
         "toSymbol": "toExpoCameraPosition",
         "callExpression": "toExpoCameraPosition",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
       },
       {
-        "fromSymbol": "MapView",
-        "toSymbol": "renderAppleMap",
-        "callExpression": "renderAppleMap",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
+        "fromSymbol": "GoogleMapView",
+        "toSymbol": "useCallback",
+        "callExpression": "useCallback",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
       },
       {
-        "fromSymbol": "MapView",
-        "toSymbol": "renderGoogleMap",
-        "callExpression": "renderGoogleMap",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
+        "fromSymbol": "GoogleMapView",
+        "toSymbol": "useCameraTarget",
+        "callExpression": "useCameraTarget",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
       },
       {
-        "fromSymbol": "renderAppleMap",
-        "toSymbol": "toAppleMapsContainerProps",
-        "callExpression": "toAppleMapsContainerProps",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
-      },
-      {
-        "fromSymbol": "renderAppleMap",
-        "toSymbol": "toAppleMapsInteractionProps",
-        "callExpression": "toAppleMapsInteractionProps",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
-      },
-      {
-        "fromSymbol": "src/features/map-view/adapters/MapView.native.tsx",
-        "toSymbol": "onCameraChange",
-        "callExpression": "onCameraChange",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
-      },
-      {
-        "fromSymbol": "src/features/map-view/adapters/MapView.native.tsx",
-        "toSymbol": "fromExpoCamera",
-        "callExpression": "fromExpoCamera",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
-      },
-      {
-        "fromSymbol": "src/features/map-view/adapters/MapView.native.tsx",
-        "toSymbol": "findMapMarker",
-        "callExpression": "findMapMarker",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
-      },
-      {
-        "fromSymbol": "src/features/map-view/adapters/MapView.native.tsx",
-        "toSymbol": "onMarkerPress",
-        "callExpression": "onMarkerPress",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
-      },
-      {
-        "fromSymbol": "renderGoogleMap",
+        "fromSymbol": "GoogleMapView",
         "toSymbol": "toGoogleMapsInteractionProps",
         "callExpression": "toGoogleMapsInteractionProps",
-        "sourcePath": "src/features/map-view/adapters/MapView.native.tsx"
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromSymbol": "GoogleMapView",
+        "toSymbol": "toGoogleMapsMarkers",
+        "callExpression": "toGoogleMapsMarkers",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toSymbol": "onCameraChange",
+        "callExpression": "onCameraChange",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toSymbol": "fromExpoCamera",
+        "callExpression": "fromExpoCamera",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toSymbol": "findMapMarker",
+        "callExpression": "findMapMarker",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toSymbol": "onMarkerPress",
+        "callExpression": "onMarkerPress",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
       },
       {
         "fromSymbol": "MapView",
-        "toSymbol": "toMapLibreViewState",
-        "callExpression": "toMapLibreViewState",
+        "toSymbol": "useMapLibreCamera",
+        "callExpression": "useMapLibreCamera",
         "sourcePath": "src/features/map-view/adapters/MapView.web.tsx"
       },
       {
@@ -1404,6 +2130,12 @@
         "fromSymbol": "src/features/map-view/adapters/MapView.web.tsx",
         "toSymbol": "fromMapLibreCamera",
         "callExpression": "fromMapLibreCamera",
+        "sourcePath": "src/features/map-view/adapters/MapView.web.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/MapView.web.tsx",
+        "toSymbol": "toMapLibreMarkerProps",
+        "callExpression": "toMapLibreMarkerProps",
         "sourcePath": "src/features/map-view/adapters/MapView.web.tsx"
       },
       {
@@ -1461,6 +2193,36 @@
         "sourcePath": "src/features/map-view/adapters/toAppleMapsInteractionProps.test.ts"
       },
       {
+        "fromSymbol": "src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts",
+        "toSymbol": "toAppleMapsMarkerProps",
+        "callExpression": "toAppleMapsMarkerProps",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts",
+        "toSymbol": "resolveMarkerArtwork",
+        "callExpression": "resolveMarkerArtwork",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts"
+      },
+      {
         "fromSymbol": "src/features/map-view/adapters/toExpoCameraPosition.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -1509,6 +2271,36 @@
         "sourcePath": "src/features/map-view/adapters/toGoogleMapsInteractionProps.test.ts"
       },
       {
+        "fromSymbol": "src/features/map-view/adapters/toGoogleMapsMarkers.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsMarkers.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toGoogleMapsMarkers.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsMarkers.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toGoogleMapsMarkers.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsMarkers.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toGoogleMapsMarkers.test.ts",
+        "toSymbol": "toGoogleMapsMarkers",
+        "callExpression": "toGoogleMapsMarkers",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsMarkers.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toGoogleMapsMarkers.ts",
+        "toSymbol": "resolveMarkerArtwork",
+        "callExpression": "resolveMarkerArtwork",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsMarkers.ts"
+      },
+      {
         "fromSymbol": "src/features/map-view/adapters/toMapLibreInteractionProps.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -1533,6 +2325,36 @@
         "sourcePath": "src/features/map-view/adapters/toMapLibreInteractionProps.test.ts"
       },
       {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibreMarkerProps.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/map-view/adapters/toMapLibreMarkerProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibreMarkerProps.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/map-view/adapters/toMapLibreMarkerProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibreMarkerProps.test.ts",
+        "toSymbol": "toMapLibreMarkerProps",
+        "callExpression": "toMapLibreMarkerProps",
+        "sourcePath": "src/features/map-view/adapters/toMapLibreMarkerProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibreMarkerProps.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/map-view/adapters/toMapLibreMarkerProps.test.ts"
+      },
+      {
+        "fromSymbol": "toMapLibreMarkerProps",
+        "toSymbol": "resolveMarkerArtwork",
+        "callExpression": "resolveMarkerArtwork",
+        "sourcePath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts"
+      },
+      {
         "fromSymbol": "src/features/map-view/adapters/toMapLibreViewState.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -1555,6 +2377,114 @@
         "toSymbol": "toMapLibreViewState",
         "callExpression": "toMapLibreViewState",
         "sourcePath": "src/features/map-view/adapters/toMapLibreViewState.test.ts"
+      },
+      {
+        "fromSymbol": "useCameraTarget",
+        "toSymbol": "useRef",
+        "callExpression": "useRef",
+        "sourcePath": "src/features/map-view/adapters/useCameraTarget.ts"
+      },
+      {
+        "fromSymbol": "useCameraTarget",
+        "toSymbol": "useCallback",
+        "callExpression": "useCallback",
+        "sourcePath": "src/features/map-view/adapters/useCameraTarget.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/useCameraTarget.ts",
+        "toSymbol": "applyCameraTarget",
+        "callExpression": "applyCameraTarget",
+        "sourcePath": "src/features/map-view/adapters/useCameraTarget.ts"
+      },
+      {
+        "fromSymbol": "useCameraTarget",
+        "toSymbol": "useEffect",
+        "callExpression": "useEffect",
+        "sourcePath": "src/features/map-view/adapters/useCameraTarget.ts"
+      },
+      {
+        "fromSymbol": "useMapLibreCamera",
+        "toSymbol": "useRef",
+        "callExpression": "useRef",
+        "sourcePath": "src/features/map-view/adapters/useMapLibreCamera.ts"
+      },
+      {
+        "fromSymbol": "useMapLibreCamera",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/features/map-view/adapters/useMapLibreCamera.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/useMapLibreCamera.ts",
+        "toSymbol": "toMapLibreViewState",
+        "callExpression": "toMapLibreViewState",
+        "sourcePath": "src/features/map-view/adapters/useMapLibreCamera.ts"
+      },
+      {
+        "fromSymbol": "useMapLibreCamera",
+        "toSymbol": "useCallback",
+        "callExpression": "useCallback",
+        "sourcePath": "src/features/map-view/adapters/useMapLibreCamera.ts"
+      },
+      {
+        "fromSymbol": "useMapLibreCamera",
+        "toSymbol": "useCameraTarget",
+        "callExpression": "useCameraTarget",
+        "sourcePath": "src/features/map-view/adapters/useMapLibreCamera.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/domain/applyCameraTarget.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/map-view/domain/applyCameraTarget.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/domain/applyCameraTarget.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/map-view/domain/applyCameraTarget.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/domain/applyCameraTarget.test.ts",
+        "toSymbol": "applyCameraTarget",
+        "callExpression": "applyCameraTarget",
+        "sourcePath": "src/features/map-view/domain/applyCameraTarget.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/domain/applyCameraTarget.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/map-view/domain/applyCameraTarget.test.ts"
+      },
+      {
+        "fromSymbol": "applyCameraTarget",
+        "toSymbol": "apply",
+        "callExpression": "apply",
+        "sourcePath": "src/features/map-view/domain/applyCameraTarget.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/domain/resolveMarkerArtwork.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/map-view/domain/resolveMarkerArtwork.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/domain/resolveMarkerArtwork.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/map-view/domain/resolveMarkerArtwork.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/domain/resolveMarkerArtwork.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/map-view/domain/resolveMarkerArtwork.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/domain/resolveMarkerArtwork.test.ts",
+        "toSymbol": "resolveMarkerArtwork",
+        "callExpression": "resolveMarkerArtwork",
+        "sourcePath": "src/features/map-view/domain/resolveMarkerArtwork.test.ts"
       }
     ],
     "typeReferences": [
@@ -1584,13 +2514,38 @@
         "sourcePath": "src/types/maps.ts"
       },
       {
+        "fromSymbol": "MapCameraTarget",
+        "toType": "MapCoordinate",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
         "fromSymbol": "MapMarker",
         "toType": "MapCoordinate",
         "sourcePath": "src/types/maps.ts"
       },
       {
+        "fromSymbol": "MapMarker",
+        "toType": "MapMarkerAppearance",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
+        "fromSymbol": "MapMarkerAppearance",
+        "toType": "MapMarkerAnchor",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
         "fromSymbol": "MapMarkerPressEvent",
         "toType": "MapMarker",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
+        "fromSymbol": "MapNativeConfiguration",
+        "toType": "Readonly",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
+        "fromSymbol": "MapNativeConfiguration",
+        "toType": "SharedRefType",
         "sourcePath": "src/types/maps.ts"
       },
       {
@@ -1620,12 +2575,22 @@
       },
       {
         "fromSymbol": "MapViewProps",
+        "toType": "MapCameraTarget",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
+        "fromSymbol": "MapViewProps",
         "toType": "MapMarker",
         "sourcePath": "src/types/maps.ts"
       },
       {
         "fromSymbol": "MapViewProps",
         "toType": "MapMarkerPressEvent",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
+        "fromSymbol": "MapViewProps",
+        "toType": "MapNativeConfiguration",
         "sourcePath": "src/types/maps.ts"
       },
       {

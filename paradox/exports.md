@@ -18,7 +18,7 @@ Define one platform implementation against the canonical Maps adapter contract.
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:6:1`
+Source: `src/types/maps.ts:8:1`
 
 ### Members
 
@@ -33,7 +33,7 @@ Source: `src/types/maps.ts:6:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:20:1`
+Source: `src/types/maps.ts:53:1`
 
 ### Members
 
@@ -41,11 +41,25 @@ Source: `src/types/maps.ts:20:1`
 | --- | --- | --- | --- | --- |
 | camera | property | `MapCamera` | yes |  |
 
+## MapCameraTarget
+
+Kind: `type`
+Module: `src/types/maps.ts`
+Source: `src/types/maps.ts:47:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| center | property | `MapCoordinate` | yes |  |
+| requestId | property | `string \| number` | yes |  |
+| zoom | property | `number` | yes |  |
+
 ## MapCoordinate
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:1:1`
+Source: `src/types/maps.ts:3:1`
 
 ### Members
 
@@ -58,28 +72,56 @@ Source: `src/types/maps.ts:1:1`
 
 Kind: `unknown`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:28:1`
+Source: `src/types/maps.ts:61:1`
 
 ## MapMarker
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:13:1`
+Source: `src/types/maps.ts:15:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| appearance | property | `MapMarkerAppearance` | no |  |
 | coordinate | property | `MapCoordinate` | yes |  |
 | description | property | `string` | no |  |
 | id | property | `string` | yes |  |
 | title | property | `string` | no |  |
 
+## MapMarkerAnchor
+
+Kind: `type`
+Module: `src/types/maps.ts`
+Source: `src/types/maps.ts:38:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| x | property | `number` | yes |  |
+| y | property | `number` | yes |  |
+
+## MapMarkerAppearance
+
+Kind: `type`
+Module: `src/types/maps.ts`
+Source: `src/types/maps.ts:29:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| anchor | property | `MapMarkerAnchor` | no |  |
+| imageUri | property | `string` | yes |  |
+| selectedImageUri | property | `string` | yes |  |
+
 ## MapMarkerPressEvent
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:24:1`
+Source: `src/types/maps.ts:57:1`
 
 ### Members
 
@@ -87,11 +129,23 @@ Source: `src/types/maps.ts:24:1`
 | --- | --- | --- | --- | --- |
 | marker | property | `MapMarker` | yes |  |
 
+## MapNativeConfiguration
+
+Kind: `type`
+Module: `src/types/maps.ts`
+Source: `src/types/maps.ts:75:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| markerImages | property | `Readonly<Record<string, SharedRefType<"image", Record<never, never>>>>` | yes |  |
+
 ## MapsAdapter
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:61:1`
+Source: `src/types/maps.ts:114:1`
 
 ### Members
 
@@ -104,7 +158,7 @@ Source: `src/types/maps.ts:61:1`
 
 Kind: `unknown`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:57:1`
+Source: `src/types/maps.ts:110:1`
 
 ## MapView
 
@@ -124,23 +178,26 @@ Reject rendering when the host did not select a browser or React Native package 
 
 Kind: `unknown`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:59:1`
+Source: `src/types/maps.ts:112:1`
 
 ## MapViewProps
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:41:1`
+Source: `src/types/maps.ts:85:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| cameraTarget | property | `MapCameraTarget` | no |  |
 | initialCamera | property | `MapCamera` | no |  |
 | interactive | property | `boolean` | no |  |
 | markers | property | `readonly MapMarker[]` | no |  |
+| native | property | `MapNativeConfiguration` | no |  |
 | onCameraChange | property | `(event: MapCameraChangeEvent) => void` | no |  |
 | onMarkerPress | property | `(event: MapMarkerPressEvent) => void` | no |  |
+| selectedMarkerId | property | `string` | no |  |
 | style | property | `MapViewStyle` | no |  |
 | web | property | `MapWebConfiguration` | no |  |
 
@@ -148,7 +205,7 @@ Source: `src/types/maps.ts:41:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:30:1`
+Source: `src/types/maps.ts:63:1`
 
 ### Members
 
@@ -162,7 +219,7 @@ Source: `src/types/maps.ts:30:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:36:1`
+Source: `src/types/maps.ts:69:1`
 
 ### Members
 

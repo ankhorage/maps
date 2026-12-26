@@ -48,7 +48,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 6,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -101,7 +101,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 20,
+      "line": 53,
       "column": 1
     },
     "exportPaths": [
@@ -123,6 +123,52 @@
     "structuredRows": []
   },
   {
+    "name": "MapCameraTarget",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maps.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maps.ts",
+      "line": 47,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MapCoordinate"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "center",
+        "kind": "property",
+        "type": "MapCoordinate",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "requestId",
+        "kind": "property",
+        "type": "string | number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "zoom",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "MapCoordinate",
     "title": null,
     "description": null,
@@ -133,7 +179,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 1,
+      "line": 3,
       "column": 1
     },
     "exportPaths": [
@@ -170,7 +216,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 28,
+      "line": 61,
       "column": 1
     },
     "exportPaths": [
@@ -192,17 +238,25 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 13,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
-      "MapCoordinate"
+      "MapCoordinate",
+      "MapMarkerAppearance"
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "appearance",
+        "kind": "property",
+        "type": "MapMarkerAppearance",
+        "required": false,
+        "description": null
+      },
       {
         "name": "coordinate",
         "kind": "property",
@@ -235,6 +289,89 @@
     "structuredRows": []
   },
   {
+    "name": "MapMarkerAnchor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maps.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maps.ts",
+      "line": 38,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "x",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "y",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MapMarkerAppearance",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maps.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maps.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MapMarkerAnchor"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "anchor",
+        "kind": "property",
+        "type": "MapMarkerAnchor",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "imageUri",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "selectedImageUri",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "MapMarkerPressEvent",
     "title": null,
     "description": null,
@@ -245,7 +382,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 24,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -267,6 +404,36 @@
     "structuredRows": []
   },
   {
+    "name": "MapNativeConfiguration",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maps.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maps.ts",
+      "line": 75,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "markerImages",
+        "kind": "property",
+        "type": "Readonly<Record<string, SharedRefType<\"image\", Record<never, never>>>>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "MapsAdapter",
     "title": null,
     "description": null,
@@ -277,7 +444,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 61,
+      "line": 114,
       "column": 1
     },
     "exportPaths": [
@@ -317,7 +484,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 57,
+      "line": 110,
       "column": 1
     },
     "exportPaths": [
@@ -377,7 +544,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 59,
+      "line": 112,
       "column": 1
     },
     "exportPaths": [
@@ -399,7 +566,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 41,
+      "line": 85,
       "column": 1
     },
     "exportPaths": [
@@ -408,13 +575,22 @@
     "relatedSymbols": [
       "MapCamera",
       "MapCameraChangeEvent",
+      "MapCameraTarget",
       "MapMarker",
       "MapMarkerPressEvent",
+      "MapNativeConfiguration",
       "MapViewStyle",
       "MapWebConfiguration"
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "cameraTarget",
+        "kind": "property",
+        "type": "MapCameraTarget",
+        "required": false,
+        "description": null
+      },
       {
         "name": "initialCamera",
         "kind": "property",
@@ -437,6 +613,13 @@
         "description": null
       },
       {
+        "name": "native",
+        "kind": "property",
+        "type": "MapNativeConfiguration",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "onCameraChange",
         "kind": "property",
         "type": "(event: MapCameraChangeEvent) => void",
@@ -447,6 +630,13 @@
         "name": "onMarkerPress",
         "kind": "property",
         "type": "(event: MapMarkerPressEvent) => void",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectedMarkerId",
+        "kind": "property",
+        "type": "string",
         "required": false,
         "description": null
       },
@@ -478,7 +668,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 30,
+      "line": 63,
       "column": 1
     },
     "exportPaths": [
@@ -524,7 +714,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 36,
+      "line": 69,
       "column": 1
     },
     "exportPaths": [

@@ -1,5 +1,14 @@
 # @ankhorage/maps
 
+## 0.4.0
+
+### Minor Changes
+
+- c0f81dc: Add custom marker artwork with a selected presentation (`MapMarker.appearance`,
+  `MapViewProps.selectedMarkerId`) on Apple Maps, Google Maps and MapLibre, and reactive camera
+  recentering (`MapViewProps.cameraTarget`). On iOS and Android the host supplies the loaded marker
+  images through `MapViewProps.native.markerImages`.
+
 ## 0.3.0
 
 ### Minor Changes
