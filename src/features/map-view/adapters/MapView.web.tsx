@@ -5,7 +5,8 @@ import Map, { Marker } from 'react-map-gl/maplibre';
 
 import type { MapCamera, MapViewProps, MapViewStyle } from '../../../types/maps.js';
 import { toMapLibreInteractionProps } from './toMapLibreInteractionProps.js';
-import { toMapLibreViewState } from './toMapLibreViewState.js';
+import { toMapLibreMarkerProps } from './toMapLibreMarkerProps.js';
+import { useMapLibreCamera } from './useMapLibreCamera.js';
 
 const DEFAULT_WEB_STYLE: MapViewStyle = { width: '100%', height: '100%' };
 
@@ -14,21 +15,22 @@ export function MapView({
   interactive,
   initialCamera,
   markers = [],
+  selectedMarkerId,
+  cameraTarget,
   style,
   web,
   onCameraChange,
   onMarkerPress,
 }: MapViewProps): ReactElement {
+  const cameraProps = useMapLibreCamera(initialCamera, cameraTarget);
+
   if (web === undefined) {
     throw new Error('@ankhorage/maps web MapView requires web.styleUrl and web.workerUrl.');
   }
 
-  const initialViewState = toMapLibreViewState(initialCamera);
-  const initialViewProps = initialViewState === undefined ? {} : { initialViewState };
-
   return (
     <Map
-      {...initialViewProps}
+      {...cameraProps}
       {...toMapLibreInteractionProps(interactive)}
       mapStyle={web.styleUrl}
       workerUrl={web.workerUrl}
@@ -37,22 +39,25 @@ export function MapView({
         onCameraChange?.({ camera: fromMapLibreCamera(event.viewState) });
       }}
     >
-      {markers.map((marker) => (
-        <Marker
-          key={marker.id}
-          longitude={marker.coordinate.longitude}
-          latitude={marker.coordinate.latitude}
-          anchor="bottom"
-          {...(interactive === false
-            ? {}
-            : {
-                onClick: (event) => {
-                  event.originalEvent.stopPropagation();
-                  onMarkerPress?.({ marker });
-                },
-              })}
-        />
-      ))}
+      {markers.map((marker) => {
+        const { key, markerProps, image } = toMapLibreMarkerProps(marker, selectedMarkerId);
+        return (
+          <Marker
+            key={key}
+            {...markerProps}
+            {...(interactive === false
+              ? {}
+              : {
+                  onClick: (event) => {
+                    event.originalEvent.stopPropagation();
+                    onMarkerPress?.({ marker });
+                  },
+                })}
+          >
+            {image === undefined ? null : <img {...image} />}
+          </Marker>
+        );
+      })}
     </Map>
   );
 }
