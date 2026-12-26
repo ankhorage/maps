@@ -1,11 +1,12 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 import type { ReactElement } from 'react';
-import Map, { Marker } from 'react-map-gl/maplibre';
+import Map from 'react-map-gl/maplibre';
 
 import type { MapCamera, MapViewProps, MapViewStyle } from '../../../types/maps.js';
+import { MapLibreMarkers } from './MapLibreMarkers.js';
+import { MapLibreOverlays } from './MapLibreOverlays.js';
 import { toMapLibreInteractionProps } from './toMapLibreInteractionProps.js';
-import { toMapLibreMarkerProps } from './toMapLibreMarkerProps.js';
 import { useMapLibreCamera } from './useMapLibreCamera.js';
 
 const DEFAULT_WEB_STYLE: MapViewStyle = { width: '100%', height: '100%' };
@@ -15,6 +16,8 @@ export function MapView({
   interactive,
   initialCamera,
   markers = [],
+  polygons,
+  polylines,
   selectedMarkerId,
   cameraTarget,
   style,
@@ -39,25 +42,13 @@ export function MapView({
         onCameraChange?.({ camera: fromMapLibreCamera(event.viewState) });
       }}
     >
-      {markers.map((marker) => {
-        const { key, markerProps, image } = toMapLibreMarkerProps(marker, selectedMarkerId);
-        return (
-          <Marker
-            key={key}
-            {...markerProps}
-            {...(interactive === false
-              ? {}
-              : {
-                  onClick: (event) => {
-                    event.originalEvent.stopPropagation();
-                    onMarkerPress?.({ marker });
-                  },
-                })}
-          >
-            {image === undefined ? null : <img {...image} />}
-          </Marker>
-        );
-      })}
+      <MapLibreOverlays polygons={polygons} polylines={polylines} />
+      <MapLibreMarkers
+        interactive={interactive}
+        markers={markers}
+        selectedMarkerId={selectedMarkerId}
+        onMarkerPress={onMarkerPress}
+      />
     </Map>
   );
 }

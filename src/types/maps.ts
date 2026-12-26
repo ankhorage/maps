@@ -21,6 +21,34 @@ export interface MapMarker {
   readonly appearance?: MapMarkerAppearance;
 }
 
+/** A filled, closed geographic boundary. Coordinates repeat the first point at the end. */
+export interface MapPolygon {
+  /** Stable and unique among all map overlays. */
+  readonly id: string;
+  readonly coordinates: readonly MapCoordinate[];
+  readonly fill: MapFillStyle;
+  readonly line?: MapLineStyle;
+}
+
+/** A geographic path rendered without a fill. */
+export interface MapPolyline {
+  /** Stable and unique among all map overlays. */
+  readonly id: string;
+  readonly coordinates: readonly MapCoordinate[];
+  readonly line: MapLineStyle;
+}
+
+/** Provider-independent solid fill styling. Colors use the common `#RRGGBB` notation. */
+export interface MapFillStyle {
+  readonly color: string;
+}
+
+/** Provider-independent solid line styling. Width is expressed in display points. */
+export interface MapLineStyle {
+  readonly color: string;
+  readonly width?: number;
+}
+
 /**
  * Provider-independent marker artwork. The symbol and colors are part of the images, so every
  * provider renders them identically. Images must be square; they are displayed at 50×50
@@ -92,6 +120,8 @@ export interface MapViewProps {
   readonly interactive?: boolean;
   readonly initialCamera?: MapCamera;
   readonly markers?: readonly MapMarker[];
+  readonly polygons?: readonly MapPolygon[];
+  readonly polylines?: readonly MapPolyline[];
   /** Marker drawn with its `selectedImageUri`. The host usually updates it from `onMarkerPress`. */
   readonly selectedMarkerId?: string;
   /**
