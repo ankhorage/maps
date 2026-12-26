@@ -33,7 +33,7 @@ Source: `src/types/maps.ts:8:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:53:1`
+Source: `src/types/maps.ts:81:1`
 
 ### Members
 
@@ -45,7 +45,7 @@ Source: `src/types/maps.ts:53:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:47:1`
+Source: `src/types/maps.ts:75:1`
 
 ### Members
 
@@ -72,7 +72,32 @@ Source: `src/types/maps.ts:3:1`
 
 Kind: `unknown`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:61:1`
+Source: `src/types/maps.ts:89:1`
+
+## MapFillStyle
+
+Kind: `type`
+Module: `src/types/maps.ts`
+Source: `src/types/maps.ts:42:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| color | property | `string` | yes |  |
+
+## MapLineStyle
+
+Kind: `type`
+Module: `src/types/maps.ts`
+Source: `src/types/maps.ts:47:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| color | property | `string` | yes |  |
+| width | property | `number` | no |  |
 
 ## MapMarker
 
@@ -94,7 +119,7 @@ Source: `src/types/maps.ts:15:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:38:1`
+Source: `src/types/maps.ts:66:1`
 
 ### Members
 
@@ -107,7 +132,7 @@ Source: `src/types/maps.ts:38:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:29:1`
+Source: `src/types/maps.ts:57:1`
 
 ### Members
 
@@ -121,7 +146,7 @@ Source: `src/types/maps.ts:29:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:57:1`
+Source: `src/types/maps.ts:85:1`
 
 ### Members
 
@@ -133,7 +158,7 @@ Source: `src/types/maps.ts:57:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:75:1`
+Source: `src/types/maps.ts:103:1`
 
 ### Members
 
@@ -141,11 +166,40 @@ Source: `src/types/maps.ts:75:1`
 | --- | --- | --- | --- | --- |
 | markerImages | property | `Readonly<Record<string, SharedRefType<"image", Record<never, never>>>>` | yes |  |
 
+## MapPolygon
+
+Kind: `type`
+Module: `src/types/maps.ts`
+Source: `src/types/maps.ts:25:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| coordinates | property | `readonly MapCoordinate[]` | yes |  |
+| fill | property | `MapFillStyle` | yes |  |
+| id | property | `string` | yes |  |
+| line | property | `MapLineStyle` | no |  |
+
+## MapPolyline
+
+Kind: `type`
+Module: `src/types/maps.ts`
+Source: `src/types/maps.ts:34:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| coordinates | property | `readonly MapCoordinate[]` | yes |  |
+| id | property | `string` | yes |  |
+| line | property | `MapLineStyle` | yes |  |
+
 ## MapsAdapter
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:114:1`
+Source: `src/types/maps.ts:144:1`
 
 ### Members
 
@@ -158,7 +212,7 @@ Source: `src/types/maps.ts:114:1`
 
 Kind: `unknown`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:110:1`
+Source: `src/types/maps.ts:140:1`
 
 ## MapView
 
@@ -178,13 +232,13 @@ Reject rendering when the host did not select a browser or React Native package 
 
 Kind: `unknown`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:112:1`
+Source: `src/types/maps.ts:142:1`
 
 ## MapViewProps
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:85:1`
+Source: `src/types/maps.ts:113:1`
 
 ### Members
 
@@ -197,6 +251,8 @@ Source: `src/types/maps.ts:85:1`
 | native | property | `MapNativeConfiguration` | no |  |
 | onCameraChange | property | `(event: MapCameraChangeEvent) => void` | no |  |
 | onMarkerPress | property | `(event: MapMarkerPressEvent) => void` | no |  |
+| polygons | property | `readonly MapPolygon[]` | no |  |
+| polylines | property | `readonly MapPolyline[]` | no |  |
 | selectedMarkerId | property | `string` | no |  |
 | style | property | `MapViewStyle` | no |  |
 | web | property | `MapWebConfiguration` | no |  |
@@ -205,7 +261,7 @@ Source: `src/types/maps.ts:85:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:63:1`
+Source: `src/types/maps.ts:91:1`
 
 ### Members
 
@@ -219,7 +275,7 @@ Source: `src/types/maps.ts:63:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:69:1`
+Source: `src/types/maps.ts:97:1`
 
 ### Members
 

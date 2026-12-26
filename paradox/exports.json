@@ -101,7 +101,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 53,
+      "line": 81,
       "column": 1
     },
     "exportPaths": [
@@ -133,7 +133,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 47,
+      "line": 75,
       "column": 1
     },
     "exportPaths": [
@@ -216,7 +216,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 61,
+      "line": 89,
       "column": 1
     },
     "exportPaths": [
@@ -225,6 +225,73 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "MapFillStyle",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maps.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maps.ts",
+      "line": 42,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MapLineStyle",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maps.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maps.ts",
+      "line": 47,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number",
+        "required": false,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -299,7 +366,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 38,
+      "line": 66,
       "column": 1
     },
     "exportPaths": [
@@ -336,7 +403,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 29,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -382,7 +449,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 57,
+      "line": 85,
       "column": 1
     },
     "exportPaths": [
@@ -414,7 +481,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 75,
+      "line": 103,
       "column": 1
     },
     "exportPaths": [
@@ -434,6 +501,108 @@
     "structuredRows": []
   },
   {
+    "name": "MapPolygon",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maps.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maps.ts",
+      "line": 25,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MapCoordinate",
+      "MapFillStyle",
+      "MapLineStyle"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "coordinates",
+        "kind": "property",
+        "type": "readonly MapCoordinate[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fill",
+        "kind": "property",
+        "type": "MapFillStyle",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "line",
+        "kind": "property",
+        "type": "MapLineStyle",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MapPolyline",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maps.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maps.ts",
+      "line": 34,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MapCoordinate",
+      "MapLineStyle"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "coordinates",
+        "kind": "property",
+        "type": "readonly MapCoordinate[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "line",
+        "kind": "property",
+        "type": "MapLineStyle",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "MapsAdapter",
     "title": null,
     "description": null,
@@ -444,7 +613,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 114,
+      "line": 144,
       "column": 1
     },
     "exportPaths": [
@@ -484,7 +653,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 110,
+      "line": 140,
       "column": 1
     },
     "exportPaths": [
@@ -544,7 +713,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 112,
+      "line": 142,
       "column": 1
     },
     "exportPaths": [
@@ -566,7 +735,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 85,
+      "line": 113,
       "column": 1
     },
     "exportPaths": [
@@ -579,6 +748,8 @@
       "MapMarker",
       "MapMarkerPressEvent",
       "MapNativeConfiguration",
+      "MapPolygon",
+      "MapPolyline",
       "MapViewStyle",
       "MapWebConfiguration"
     ],
@@ -634,6 +805,20 @@
         "description": null
       },
       {
+        "name": "polygons",
+        "kind": "property",
+        "type": "readonly MapPolygon[]",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "polylines",
+        "kind": "property",
+        "type": "readonly MapPolyline[]",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "selectedMarkerId",
         "kind": "property",
         "type": "string",
@@ -668,7 +853,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 63,
+      "line": 91,
       "column": 1
     },
     "exportPaths": [
@@ -714,7 +899,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 69,
+      "line": 97,
       "column": 1
     },
     "exportPaths": [

@@ -4,6 +4,8 @@ graph LR
   module_src_features_map_view_adapters_findMapMarker_ts["src/features/map-view/adapters/findMapMarker.ts"]
   module_src_features_map_view_adapters_fromExpoCamera_ts["src/features/map-view/adapters/fromExpoCamera.ts"]
   module_src_features_map_view_adapters_GoogleMapView_tsx["src/features/map-view/adapters/GoogleMapView.tsx"]
+  module_src_features_map_view_adapters_MapLibreMarkers_tsx["src/features/map-view/adapters/MapLibreMarkers.tsx"]
+  module_src_features_map_view_adapters_MapLibreOverlays_tsx["src/features/map-view/adapters/MapLibreOverlays.tsx"]
   module_src_features_map_view_adapters_MapView_native_tsx["src/features/map-view/adapters/MapView.native.tsx"]
   module_src_features_map_view_adapters_MapView_web_tsx["src/features/map-view/adapters/MapView.web.tsx"]
   module_src_features_map_view_adapters_toAppleMapsContainerProps_test_ts["src/features/map-view/adapters/toAppleMapsContainerProps.test.ts"]
@@ -12,16 +14,24 @@ graph LR
   module_src_features_map_view_adapters_toAppleMapsInteractionProps_ts["src/features/map-view/adapters/toAppleMapsInteractionProps.ts"]
   module_src_features_map_view_adapters_toAppleMapsMarkerProps_test_ts["src/features/map-view/adapters/toAppleMapsMarkerProps.test.ts"]
   module_src_features_map_view_adapters_toAppleMapsMarkerProps_ts["src/features/map-view/adapters/toAppleMapsMarkerProps.ts"]
+  module_src_features_map_view_adapters_toAppleMapsOverlays_test_ts["src/features/map-view/adapters/toAppleMapsOverlays.test.ts"]
+  module_src_features_map_view_adapters_toAppleMapsOverlays_ts["src/features/map-view/adapters/toAppleMapsOverlays.ts"]
   module_src_features_map_view_adapters_toExpoCameraPosition_test_ts["src/features/map-view/adapters/toExpoCameraPosition.test.ts"]
   module_src_features_map_view_adapters_toExpoCameraPosition_ts["src/features/map-view/adapters/toExpoCameraPosition.ts"]
   module_src_features_map_view_adapters_toGoogleMapsInteractionProps_test_ts["src/features/map-view/adapters/toGoogleMapsInteractionProps.test.ts"]
   module_src_features_map_view_adapters_toGoogleMapsInteractionProps_ts["src/features/map-view/adapters/toGoogleMapsInteractionProps.ts"]
   module_src_features_map_view_adapters_toGoogleMapsMarkers_test_ts["src/features/map-view/adapters/toGoogleMapsMarkers.test.ts"]
   module_src_features_map_view_adapters_toGoogleMapsMarkers_ts["src/features/map-view/adapters/toGoogleMapsMarkers.ts"]
+  module_src_features_map_view_adapters_toGoogleMapsOverlays_test_ts["src/features/map-view/adapters/toGoogleMapsOverlays.test.ts"]
+  module_src_features_map_view_adapters_toGoogleMapsOverlays_ts["src/features/map-view/adapters/toGoogleMapsOverlays.ts"]
   module_src_features_map_view_adapters_toMapLibreInteractionProps_test_ts["src/features/map-view/adapters/toMapLibreInteractionProps.test.ts"]
   module_src_features_map_view_adapters_toMapLibreInteractionProps_ts["src/features/map-view/adapters/toMapLibreInteractionProps.ts"]
   module_src_features_map_view_adapters_toMapLibreMarkerProps_test_ts["src/features/map-view/adapters/toMapLibreMarkerProps.test.ts"]
   module_src_features_map_view_adapters_toMapLibreMarkerProps_ts["src/features/map-view/adapters/toMapLibreMarkerProps.ts"]
+  module_src_features_map_view_adapters_toMapLibrePolygonProps_test_ts["src/features/map-view/adapters/toMapLibrePolygonProps.test.ts"]
+  module_src_features_map_view_adapters_toMapLibrePolygonProps_ts["src/features/map-view/adapters/toMapLibrePolygonProps.ts"]
+  module_src_features_map_view_adapters_toMapLibrePolylineProps_test_ts["src/features/map-view/adapters/toMapLibrePolylineProps.test.ts"]
+  module_src_features_map_view_adapters_toMapLibrePolylineProps_ts["src/features/map-view/adapters/toMapLibrePolylineProps.ts"]
   module_src_features_map_view_adapters_toMapLibreViewState_test_ts["src/features/map-view/adapters/toMapLibreViewState.test.ts"]
   module_src_features_map_view_adapters_toMapLibreViewState_ts["src/features/map-view/adapters/toMapLibreViewState.ts"]
   module_src_features_map_view_adapters_useCameraTarget_ts["src/features/map-view/adapters/useCameraTarget.ts"]
@@ -55,6 +65,10 @@ graph LR
   module_src_types_maps_ts --> export_MapCoordinate
   export_MapDimension["MapDimension"]
   module_src_types_maps_ts --> export_MapDimension
+  export_MapFillStyle["MapFillStyle"]
+  module_src_types_maps_ts --> export_MapFillStyle
+  export_MapLineStyle["MapLineStyle"]
+  module_src_types_maps_ts --> export_MapLineStyle
   export_MapMarker["MapMarker"]
   module_src_types_maps_ts --> export_MapMarker
   export_MapMarker -.-> export_MapCoordinate
@@ -69,6 +83,15 @@ graph LR
   export_MapMarkerPressEvent -.-> export_MapMarker
   export_MapNativeConfiguration["MapNativeConfiguration"]
   module_src_types_maps_ts --> export_MapNativeConfiguration
+  export_MapPolygon["MapPolygon"]
+  module_src_types_maps_ts --> export_MapPolygon
+  export_MapPolygon -.-> export_MapCoordinate
+  export_MapPolygon -.-> export_MapFillStyle
+  export_MapPolygon -.-> export_MapLineStyle
+  export_MapPolyline["MapPolyline"]
+  module_src_types_maps_ts --> export_MapPolyline
+  export_MapPolyline -.-> export_MapCoordinate
+  export_MapPolyline -.-> export_MapLineStyle
   export_MapsAdapter["MapsAdapter"]
   module_src_types_maps_ts --> export_MapsAdapter
   export_MapsAdapter -.-> export_MapsPlatform
@@ -88,6 +111,8 @@ graph LR
   export_MapViewProps -.-> export_MapMarker
   export_MapViewProps -.-> export_MapMarkerPressEvent
   export_MapViewProps -.-> export_MapNativeConfiguration
+  export_MapViewProps -.-> export_MapPolygon
+  export_MapViewProps -.-> export_MapPolyline
   export_MapViewProps -.-> export_MapViewStyle
   export_MapViewProps -.-> export_MapWebConfiguration
   export_MapViewStyle["MapViewStyle"]

@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.4.0",
+      "value": "v0.5.0",
       "color": "cb3837"
     },
     {
@@ -81,6 +81,7 @@
         "src/features/map-view/adapters/toAppleMapsContainerProps.ts",
         "src/features/map-view/adapters/toAppleMapsInteractionProps.ts",
         "src/features/map-view/adapters/toAppleMapsMarkerProps.ts",
+        "src/features/map-view/adapters/toAppleMapsOverlays.ts",
         "src/features/map-view/adapters/toExpoCameraPosition.ts",
         "src/features/map-view/adapters/useCameraTarget.ts",
         "src/types/maps.ts"
@@ -126,11 +127,35 @@
         "src/features/map-view/adapters/toExpoCameraPosition.ts",
         "src/features/map-view/adapters/toGoogleMapsInteractionProps.ts",
         "src/features/map-view/adapters/toGoogleMapsMarkers.ts",
+        "src/features/map-view/adapters/toGoogleMapsOverlays.ts",
         "src/features/map-view/adapters/useCameraTarget.ts",
         "src/types/maps.ts"
       ],
       "exports": [
         "GoogleMapView"
+      ]
+    },
+    {
+      "path": "src/features/map-view/adapters/MapLibreMarkers.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "MapLibreMarkers"
+      ]
+    },
+    {
+      "path": "src/features/map-view/adapters/MapLibreOverlays.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/toMapLibrePolygonProps.ts",
+        "src/features/map-view/adapters/toMapLibrePolylineProps.ts",
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "MapLibreOverlays"
       ]
     },
     {
@@ -149,8 +174,9 @@
       "path": "src/features/map-view/adapters/MapView.web.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/map-view/adapters/MapLibreMarkers.tsx",
+        "src/features/map-view/adapters/MapLibreOverlays.tsx",
         "src/features/map-view/adapters/toMapLibreInteractionProps.ts",
-        "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
         "src/features/map-view/adapters/useMapLibreCamera.ts",
         "src/types/maps.ts"
       ],
@@ -212,6 +238,24 @@
       ]
     },
     {
+      "path": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/toAppleMapsOverlays.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/map-view/adapters/toAppleMapsOverlays.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "toAppleMapsOverlays"
+      ]
+    },
+    {
       "path": "src/features/map-view/adapters/toExpoCameraPosition.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -265,6 +309,24 @@
       ]
     },
     {
+      "path": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/toGoogleMapsOverlays.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/map-view/adapters/toGoogleMapsOverlays.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "toGoogleMapsOverlays"
+      ]
+    },
+    {
       "path": "src/features/map-view/adapters/toMapLibreInteractionProps.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -298,6 +360,42 @@
       ],
       "exports": [
         "toMapLibreMarkerProps"
+      ]
+    },
+    {
+      "path": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/toMapLibrePolygonProps.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/map-view/adapters/toMapLibrePolygonProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "toMapLibrePolygonProps"
+      ]
+    },
+    {
+      "path": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/toMapLibrePolylineProps.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/map-view/adapters/toMapLibrePolylineProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/maps.ts"
+      ],
+      "exports": [
+        "toMapLibrePolylineProps"
       ]
     },
     {
@@ -417,11 +515,15 @@
         "MapCameraTarget",
         "MapCoordinate",
         "MapDimension",
+        "MapFillStyle",
+        "MapLineStyle",
         "MapMarker",
         "MapMarkerAnchor",
         "MapMarkerAppearance",
         "MapMarkerPressEvent",
         "MapNativeConfiguration",
+        "MapPolygon",
+        "MapPolyline",
         "MapsAdapter",
         "MapsPlatform",
         "MapView",
@@ -450,11 +552,15 @@
         "MapCameraTarget",
         "MapCoordinate",
         "MapDimension",
+        "MapFillStyle",
+        "MapLineStyle",
         "MapMarker",
         "MapMarkerAnchor",
         "MapMarkerAppearance",
         "MapMarkerPressEvent",
         "MapNativeConfiguration",
+        "MapPolygon",
+        "MapPolyline",
         "MapsAdapter",
         "MapsPlatform",
         "MapView",
@@ -475,11 +581,15 @@
         "MapCameraTarget",
         "MapCoordinate",
         "MapDimension",
+        "MapFillStyle",
+        "MapLineStyle",
         "MapMarker",
         "MapMarkerAnchor",
         "MapMarkerAppearance",
         "MapMarkerPressEvent",
         "MapNativeConfiguration",
+        "MapPolygon",
+        "MapPolyline",
         "MapsAdapter",
         "MapsPlatform",
         "MapView",
@@ -505,11 +615,15 @@
         "MapCameraTarget",
         "MapCoordinate",
         "MapDimension",
+        "MapFillStyle",
+        "MapLineStyle",
         "MapMarker",
         "MapMarkerAnchor",
         "MapMarkerAppearance",
         "MapMarkerPressEvent",
         "MapNativeConfiguration",
+        "MapPolygon",
+        "MapPolyline",
         "MapsAdapter",
         "MapsPlatform",
         "MapViewComponent",
@@ -622,7 +736,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 53,
+        "line": 81,
         "column": 1
       },
       "exportPaths": [
@@ -654,7 +768,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 47,
+        "line": 75,
         "column": 1
       },
       "exportPaths": [
@@ -737,7 +851,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 61,
+        "line": 89,
         "column": 1
       },
       "exportPaths": [
@@ -746,6 +860,73 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "MapFillStyle",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/maps.ts",
+      "sourceLocation": {
+        "filePath": "src/types/maps.ts",
+        "line": 42,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "color",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MapLineStyle",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/maps.ts",
+      "sourceLocation": {
+        "filePath": "src/types/maps.ts",
+        "line": 47,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "color",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "width",
+          "kind": "property",
+          "type": "number",
+          "required": false,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -820,7 +1001,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 38,
+        "line": 66,
         "column": 1
       },
       "exportPaths": [
@@ -857,7 +1038,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 29,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -903,7 +1084,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 57,
+        "line": 85,
         "column": 1
       },
       "exportPaths": [
@@ -935,7 +1116,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 75,
+        "line": 103,
         "column": 1
       },
       "exportPaths": [
@@ -955,6 +1136,108 @@
       "structuredRows": []
     },
     {
+      "name": "MapPolygon",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/maps.ts",
+      "sourceLocation": {
+        "filePath": "src/types/maps.ts",
+        "line": 25,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MapCoordinate",
+        "MapFillStyle",
+        "MapLineStyle"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "coordinates",
+          "kind": "property",
+          "type": "readonly MapCoordinate[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "fill",
+          "kind": "property",
+          "type": "MapFillStyle",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "line",
+          "kind": "property",
+          "type": "MapLineStyle",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MapPolyline",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/maps.ts",
+      "sourceLocation": {
+        "filePath": "src/types/maps.ts",
+        "line": 34,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MapCoordinate",
+        "MapLineStyle"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "coordinates",
+          "kind": "property",
+          "type": "readonly MapCoordinate[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "line",
+          "kind": "property",
+          "type": "MapLineStyle",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "MapsAdapter",
       "title": null,
       "description": null,
@@ -965,7 +1248,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 114,
+        "line": 144,
         "column": 1
       },
       "exportPaths": [
@@ -1005,7 +1288,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 110,
+        "line": 140,
         "column": 1
       },
       "exportPaths": [
@@ -1065,7 +1348,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 112,
+        "line": 142,
         "column": 1
       },
       "exportPaths": [
@@ -1087,7 +1370,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 85,
+        "line": 113,
         "column": 1
       },
       "exportPaths": [
@@ -1100,6 +1383,8 @@
         "MapMarker",
         "MapMarkerPressEvent",
         "MapNativeConfiguration",
+        "MapPolygon",
+        "MapPolyline",
         "MapViewStyle",
         "MapWebConfiguration"
       ],
@@ -1155,6 +1440,20 @@
           "description": null
         },
         {
+          "name": "polygons",
+          "kind": "property",
+          "type": "readonly MapPolygon[]",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "polylines",
+          "kind": "property",
+          "type": "readonly MapPolyline[]",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "selectedMarkerId",
           "kind": "property",
           "type": "string",
@@ -1189,7 +1488,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 63,
+        "line": 91,
         "column": 1
       },
       "exportPaths": [
@@ -1235,7 +1534,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 69,
+        "line": 97,
         "column": 1
       },
       "exportPaths": [
@@ -1271,7 +1570,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/AppleMapView.tsx",
-        "line": 17,
+        "line": 18,
         "column": 1
       }
     },
@@ -1282,7 +1581,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/AppleMapView.tsx",
-        "line": 31,
+        "line": 40,
         "column": 9
       }
     },
@@ -1315,7 +1614,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/GoogleMapView.tsx",
-        "line": 15,
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "MapLibreMarkers",
+      "description": "Render portable markers through MapLibre without changing their existing interaction contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/MapLibreMarkers.tsx",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "MapLibreOverlays",
+      "description": "Render portable polygon and polyline overlays through MapLibre GeoJSON sources and layers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/MapLibreOverlays.tsx",
+        "line": 9,
         "column": 1
       }
     },
@@ -1337,7 +1658,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/MapView.web.tsx",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
@@ -1348,7 +1669,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/MapView.web.tsx",
-        "line": 66,
+        "line": 57,
         "column": 1
       }
     },
@@ -1386,6 +1707,17 @@
       }
     },
     {
+      "name": "toAppleMapsOverlays",
+      "description": "Map portable polygon and polyline overlays into Apple Maps overlay props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/toAppleMapsOverlays.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "toExpoCameraPosition",
       "description": "Map the portable camera into the subset supported by Expo Maps initial camera positioning.",
       "see": [],
@@ -1419,6 +1751,17 @@
       }
     },
     {
+      "name": "toGoogleMapsOverlays",
+      "description": "Map portable polygon and polyline overlays into Google Maps overlay props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/toGoogleMapsOverlays.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "toMapLibreInteractionProps",
       "description": "Map the portable `interactive` flag into MapLibre's reactive input-handler properties, which can be toggled after mount without recreating the map. Interactive maps keep the provider defaults.",
       "see": [],
@@ -1437,6 +1780,28 @@
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
         "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "toMapLibrePolygonProps",
+      "description": "Map a portable polygon into its MapLibre source, fill layer and optional outline layer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/toMapLibrePolygonProps.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "toMapLibrePolylineProps",
+      "description": "Map a portable polyline into its MapLibre source and line layer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -1535,7 +1900,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 7,
+        "line": 13,
         "column": 11
       }
     }
@@ -1652,6 +2017,11 @@
       },
       {
         "fromPath": "src/features/map-view/adapters/AppleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/toAppleMapsOverlays.ts",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/AppleMapView.tsx",
         "toPath": "src/features/map-view/adapters/toExpoCameraPosition.ts",
         "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
       },
@@ -1707,8 +2077,38 @@
       },
       {
         "fromPath": "src/features/map-view/adapters/GoogleMapView.tsx",
+        "toPath": "src/features/map-view/adapters/toGoogleMapsOverlays.ts",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/GoogleMapView.tsx",
         "toPath": "src/features/map-view/adapters/useCameraTarget.ts",
         "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/MapLibreMarkers.tsx",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/MapLibreMarkers.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/MapLibreMarkers.tsx",
+        "toPath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
+        "sourcePath": "src/features/map-view/adapters/MapLibreMarkers.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/MapLibreOverlays.tsx",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/MapLibreOverlays.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/MapLibreOverlays.tsx",
+        "toPath": "src/features/map-view/adapters/toMapLibrePolygonProps.ts",
+        "sourcePath": "src/features/map-view/adapters/MapLibreOverlays.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/MapLibreOverlays.tsx",
+        "toPath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts",
+        "sourcePath": "src/features/map-view/adapters/MapLibreOverlays.tsx"
       },
       {
         "fromPath": "src/features/map-view/adapters/MapView.native.tsx",
@@ -1732,12 +2132,17 @@
       },
       {
         "fromPath": "src/features/map-view/adapters/MapView.web.tsx",
-        "toPath": "src/features/map-view/adapters/toMapLibreInteractionProps.ts",
+        "toPath": "src/features/map-view/adapters/MapLibreMarkers.tsx",
         "sourcePath": "src/features/map-view/adapters/MapView.web.tsx"
       },
       {
         "fromPath": "src/features/map-view/adapters/MapView.web.tsx",
-        "toPath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
+        "toPath": "src/features/map-view/adapters/MapLibreOverlays.tsx",
+        "sourcePath": "src/features/map-view/adapters/MapView.web.tsx"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/MapView.web.tsx",
+        "toPath": "src/features/map-view/adapters/toMapLibreInteractionProps.ts",
         "sourcePath": "src/features/map-view/adapters/MapView.web.tsx"
       },
       {
@@ -1776,6 +2181,16 @@
         "sourcePath": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts"
       },
       {
+        "fromPath": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts",
+        "toPath": "src/features/map-view/adapters/toAppleMapsOverlays.ts",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toAppleMapsOverlays.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsOverlays.ts"
+      },
+      {
         "fromPath": "src/features/map-view/adapters/toExpoCameraPosition.test.ts",
         "toPath": "src/features/map-view/adapters/toExpoCameraPosition.ts",
         "sourcePath": "src/features/map-view/adapters/toExpoCameraPosition.test.ts"
@@ -1806,6 +2221,16 @@
         "sourcePath": "src/features/map-view/adapters/toGoogleMapsMarkers.ts"
       },
       {
+        "fromPath": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts",
+        "toPath": "src/features/map-view/adapters/toGoogleMapsOverlays.ts",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toGoogleMapsOverlays.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsOverlays.ts"
+      },
+      {
         "fromPath": "src/features/map-view/adapters/toMapLibreInteractionProps.test.ts",
         "toPath": "src/features/map-view/adapters/toMapLibreInteractionProps.ts",
         "sourcePath": "src/features/map-view/adapters/toMapLibreInteractionProps.test.ts"
@@ -1829,6 +2254,26 @@
         "fromPath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts",
         "toPath": "src/features/map-view/domain/resolveMarkerArtwork.ts",
         "sourcePath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts",
+        "toPath": "src/features/map-view/adapters/toMapLibrePolygonProps.ts",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toMapLibrePolygonProps.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolygonProps.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts",
+        "toPath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts",
+        "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts"
       },
       {
         "fromPath": "src/features/map-view/adapters/toMapLibreViewState.test.ts",
@@ -2001,6 +2446,12 @@
         "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
       },
       {
+        "fromSymbol": "AppleMapView",
+        "toSymbol": "toAppleMapsOverlays",
+        "callExpression": "toAppleMapsOverlays",
+        "sourcePath": "src/features/map-view/adapters/AppleMapView.tsx"
+      },
+      {
         "fromSymbol": "src/features/map-view/adapters/AppleMapView.tsx",
         "toSymbol": "onCameraChange",
         "callExpression": "onCameraChange",
@@ -2085,6 +2536,12 @@
         "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
       },
       {
+        "fromSymbol": "GoogleMapView",
+        "toSymbol": "toGoogleMapsOverlays",
+        "callExpression": "toGoogleMapsOverlays",
+        "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
+      },
+      {
         "fromSymbol": "src/features/map-view/adapters/GoogleMapView.tsx",
         "toSymbol": "onCameraChange",
         "callExpression": "onCameraChange",
@@ -2109,6 +2566,30 @@
         "sourcePath": "src/features/map-view/adapters/GoogleMapView.tsx"
       },
       {
+        "fromSymbol": "src/features/map-view/adapters/MapLibreMarkers.tsx",
+        "toSymbol": "toMapLibreMarkerProps",
+        "callExpression": "toMapLibreMarkerProps",
+        "sourcePath": "src/features/map-view/adapters/MapLibreMarkers.tsx"
+      },
+      {
+        "fromSymbol": "onClick",
+        "toSymbol": "onMarkerPress",
+        "callExpression": "onMarkerPress",
+        "sourcePath": "src/features/map-view/adapters/MapLibreMarkers.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/MapLibreOverlays.tsx",
+        "toSymbol": "toMapLibrePolygonProps",
+        "callExpression": "toMapLibrePolygonProps",
+        "sourcePath": "src/features/map-view/adapters/MapLibreOverlays.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/MapLibreOverlays.tsx",
+        "toSymbol": "toMapLibrePolylineProps",
+        "callExpression": "toMapLibrePolylineProps",
+        "sourcePath": "src/features/map-view/adapters/MapLibreOverlays.tsx"
+      },
+      {
         "fromSymbol": "MapView",
         "toSymbol": "useMapLibreCamera",
         "callExpression": "useMapLibreCamera",
@@ -2130,18 +2611,6 @@
         "fromSymbol": "src/features/map-view/adapters/MapView.web.tsx",
         "toSymbol": "fromMapLibreCamera",
         "callExpression": "fromMapLibreCamera",
-        "sourcePath": "src/features/map-view/adapters/MapView.web.tsx"
-      },
-      {
-        "fromSymbol": "src/features/map-view/adapters/MapView.web.tsx",
-        "toSymbol": "toMapLibreMarkerProps",
-        "callExpression": "toMapLibreMarkerProps",
-        "sourcePath": "src/features/map-view/adapters/MapView.web.tsx"
-      },
-      {
-        "fromSymbol": "onClick",
-        "toSymbol": "onMarkerPress",
-        "callExpression": "onMarkerPress",
         "sourcePath": "src/features/map-view/adapters/MapView.web.tsx"
       },
       {
@@ -2223,6 +2692,30 @@
         "sourcePath": "src/features/map-view/adapters/toAppleMapsMarkerProps.ts"
       },
       {
+        "fromSymbol": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts",
+        "toSymbol": "toAppleMapsOverlays",
+        "callExpression": "toAppleMapsOverlays",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts"
+      },
+      {
         "fromSymbol": "src/features/map-view/adapters/toExpoCameraPosition.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -2301,6 +2794,30 @@
         "sourcePath": "src/features/map-view/adapters/toGoogleMapsMarkers.ts"
       },
       {
+        "fromSymbol": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts",
+        "toSymbol": "toGoogleMapsOverlays",
+        "callExpression": "toGoogleMapsOverlays",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts"
+      },
+      {
         "fromSymbol": "src/features/map-view/adapters/toMapLibreInteractionProps.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -2353,6 +2870,54 @@
         "toSymbol": "resolveMarkerArtwork",
         "callExpression": "resolveMarkerArtwork",
         "sourcePath": "src/features/map-view/adapters/toMapLibreMarkerProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts",
+        "toSymbol": "toMapLibrePolygonProps",
+        "callExpression": "toMapLibrePolygonProps",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts",
+        "toSymbol": "toMapLibrePolylineProps",
+        "callExpression": "toMapLibrePolylineProps",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts"
       },
       {
         "fromSymbol": "src/features/map-view/adapters/toMapLibreViewState.test.ts",
@@ -2549,6 +3114,31 @@
         "sourcePath": "src/types/maps.ts"
       },
       {
+        "fromSymbol": "MapPolygon",
+        "toType": "MapCoordinate",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
+        "fromSymbol": "MapPolygon",
+        "toType": "MapFillStyle",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
+        "fromSymbol": "MapPolygon",
+        "toType": "MapLineStyle",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
+        "fromSymbol": "MapPolyline",
+        "toType": "MapCoordinate",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
+        "fromSymbol": "MapPolyline",
+        "toType": "MapLineStyle",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
         "fromSymbol": "MapsAdapter",
         "toType": "MapsPlatform",
         "sourcePath": "src/types/maps.ts"
@@ -2591,6 +3181,16 @@
       {
         "fromSymbol": "MapViewProps",
         "toType": "MapNativeConfiguration",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
+        "fromSymbol": "MapViewProps",
+        "toType": "MapPolygon",
+        "sourcePath": "src/types/maps.ts"
+      },
+      {
+        "fromSymbol": "MapViewProps",
+        "toType": "MapPolyline",
         "sourcePath": "src/types/maps.ts"
       },
       {

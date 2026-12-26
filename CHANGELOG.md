@@ -1,5 +1,11 @@
 # @ankhorage/maps
 
+## 0.5.0
+
+### Minor Changes
+
+- 8c1470b: Add portable polygon and polyline overlays with fill and line styling for Apple Maps, Google Maps, and MapLibre.
+
 ## 0.4.0
 
 ### Minor Changes
