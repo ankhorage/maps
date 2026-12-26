@@ -76,6 +76,7 @@ graph TD
   module_src_features_map_view_adapters_toAppleMapsOverlays_test_ts --> module_src_features_map_view_adapters_toAppleMapsOverlays_ts
   module_src_features_map_view_adapters_toAppleMapsOverlays_ts["src/features/map-view/adapters/toAppleMapsOverlays.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_adapters_toAppleMapsOverlays_ts
+  module_src_features_map_view_adapters_toAppleMapsOverlays_ts --> module_src_features_map_view_adapters_toExpoMapsColor_ts
   module_src_features_map_view_adapters_toAppleMapsOverlays_ts --> module_src_types_maps_ts
   module_src_features_map_view_adapters_toExpoCameraPosition_test_ts["src/features/map-view/adapters/toExpoCameraPosition.test.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_adapters_toExpoCameraPosition_test_ts
@@ -83,6 +84,12 @@ graph TD
   module_src_features_map_view_adapters_toExpoCameraPosition_ts["src/features/map-view/adapters/toExpoCameraPosition.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_adapters_toExpoCameraPosition_ts
   module_src_features_map_view_adapters_toExpoCameraPosition_ts --> module_src_types_maps_ts
+  module_src_features_map_view_adapters_toExpoMapsColor_test_ts["src/features/map-view/adapters/toExpoMapsColor.test.ts"]
+  package__ankhorage_maps -.-> module_src_features_map_view_adapters_toExpoMapsColor_test_ts
+  module_src_features_map_view_adapters_toExpoMapsColor_test_ts --> module_src_features_map_view_adapters_toExpoMapsColor_ts
+  module_src_features_map_view_adapters_toExpoMapsColor_ts["src/features/map-view/adapters/toExpoMapsColor.ts"]
+  package__ankhorage_maps -.-> module_src_features_map_view_adapters_toExpoMapsColor_ts
+  module_src_features_map_view_adapters_toExpoMapsColor_ts --> module_src_features_map_view_domain_resolveOverlayOpacity_ts
   module_src_features_map_view_adapters_toGoogleMapsInteractionProps_test_ts["src/features/map-view/adapters/toGoogleMapsInteractionProps.test.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_adapters_toGoogleMapsInteractionProps_test_ts
   module_src_features_map_view_adapters_toGoogleMapsInteractionProps_test_ts --> module_src_features_map_view_adapters_toGoogleMapsInteractionProps_ts
@@ -100,6 +107,7 @@ graph TD
   module_src_features_map_view_adapters_toGoogleMapsOverlays_test_ts --> module_src_features_map_view_adapters_toGoogleMapsOverlays_ts
   module_src_features_map_view_adapters_toGoogleMapsOverlays_ts["src/features/map-view/adapters/toGoogleMapsOverlays.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_adapters_toGoogleMapsOverlays_ts
+  module_src_features_map_view_adapters_toGoogleMapsOverlays_ts --> module_src_features_map_view_adapters_toExpoMapsColor_ts
   module_src_features_map_view_adapters_toGoogleMapsOverlays_ts --> module_src_types_maps_ts
   module_src_features_map_view_adapters_toMapLibreInteractionProps_test_ts["src/features/map-view/adapters/toMapLibreInteractionProps.test.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_adapters_toMapLibreInteractionProps_test_ts
@@ -119,12 +127,14 @@ graph TD
   module_src_features_map_view_adapters_toMapLibrePolygonProps_test_ts --> module_src_features_map_view_adapters_toMapLibrePolygonProps_ts
   module_src_features_map_view_adapters_toMapLibrePolygonProps_ts["src/features/map-view/adapters/toMapLibrePolygonProps.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_adapters_toMapLibrePolygonProps_ts
+  module_src_features_map_view_adapters_toMapLibrePolygonProps_ts --> module_src_features_map_view_domain_resolveOverlayOpacity_ts
   module_src_features_map_view_adapters_toMapLibrePolygonProps_ts --> module_src_types_maps_ts
   module_src_features_map_view_adapters_toMapLibrePolylineProps_test_ts["src/features/map-view/adapters/toMapLibrePolylineProps.test.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_adapters_toMapLibrePolylineProps_test_ts
   module_src_features_map_view_adapters_toMapLibrePolylineProps_test_ts --> module_src_features_map_view_adapters_toMapLibrePolylineProps_ts
   module_src_features_map_view_adapters_toMapLibrePolylineProps_ts["src/features/map-view/adapters/toMapLibrePolylineProps.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_adapters_toMapLibrePolylineProps_ts
+  module_src_features_map_view_adapters_toMapLibrePolylineProps_ts --> module_src_features_map_view_domain_resolveOverlayOpacity_ts
   module_src_features_map_view_adapters_toMapLibrePolylineProps_ts --> module_src_types_maps_ts
   module_src_features_map_view_adapters_toMapLibreViewState_test_ts["src/features/map-view/adapters/toMapLibreViewState.test.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_adapters_toMapLibreViewState_test_ts
@@ -159,6 +169,11 @@ graph TD
   module_src_features_map_view_domain_resolveMarkerArtwork_ts["src/features/map-view/domain/resolveMarkerArtwork.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_domain_resolveMarkerArtwork_ts
   module_src_features_map_view_domain_resolveMarkerArtwork_ts --> module_src_types_maps_ts
+  module_src_features_map_view_domain_resolveOverlayOpacity_test_ts["src/features/map-view/domain/resolveOverlayOpacity.test.ts"]
+  package__ankhorage_maps -.-> module_src_features_map_view_domain_resolveOverlayOpacity_test_ts
+  module_src_features_map_view_domain_resolveOverlayOpacity_test_ts --> module_src_features_map_view_domain_resolveOverlayOpacity_ts
+  module_src_features_map_view_domain_resolveOverlayOpacity_ts["src/features/map-view/domain/resolveOverlayOpacity.ts"]
+  package__ankhorage_maps -.-> module_src_features_map_view_domain_resolveOverlayOpacity_ts
   module_src_features_map_view_MapView_ts["src/features/map-view/MapView.ts"]
   package__ankhorage_maps -.-> module_src_features_map_view_MapView_ts
   module_src_features_map_view_MapView_ts --> module_src_types_maps_ts

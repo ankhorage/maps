@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.5.0",
+      "value": "v0.6.0",
       "color": "cb3837"
     },
     {
@@ -249,6 +249,7 @@
       "path": "src/features/map-view/adapters/toAppleMapsOverlays.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/map-view/adapters/toExpoMapsColor.ts",
         "src/types/maps.ts"
       ],
       "exports": [
@@ -271,6 +272,24 @@
       ],
       "exports": [
         "toExpoCameraPosition"
+      ]
+    },
+    {
+      "path": "src/features/map-view/adapters/toExpoMapsColor.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/adapters/toExpoMapsColor.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/map-view/adapters/toExpoMapsColor.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/domain/resolveOverlayOpacity.ts"
+      ],
+      "exports": [
+        "toExpoMapsColor"
       ]
     },
     {
@@ -320,6 +339,7 @@
       "path": "src/features/map-view/adapters/toGoogleMapsOverlays.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/map-view/adapters/toExpoMapsColor.ts",
         "src/types/maps.ts"
       ],
       "exports": [
@@ -374,6 +394,7 @@
       "path": "src/features/map-view/adapters/toMapLibrePolygonProps.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/map-view/domain/resolveOverlayOpacity.ts",
         "src/types/maps.ts"
       ],
       "exports": [
@@ -392,6 +413,7 @@
       "path": "src/features/map-view/adapters/toMapLibrePolylineProps.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/map-view/domain/resolveOverlayOpacity.ts",
         "src/types/maps.ts"
       ],
       "exports": [
@@ -492,6 +514,22 @@
       ],
       "exports": [
         "resolveMarkerArtwork"
+      ]
+    },
+    {
+      "path": "src/features/map-view/domain/resolveOverlayOpacity.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/map-view/domain/resolveOverlayOpacity.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/map-view/domain/resolveOverlayOpacity.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveOverlayOpacity"
       ]
     },
     {
@@ -736,7 +774,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 81,
+        "line": 89,
         "column": 1
       },
       "exportPaths": [
@@ -768,7 +806,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 75,
+        "line": 83,
         "column": 1
       },
       "exportPaths": [
@@ -851,7 +889,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 89,
+        "line": 97,
         "column": 1
       },
       "exportPaths": [
@@ -888,6 +926,13 @@
           "type": "string",
           "required": true,
           "description": null
+        },
+        {
+          "name": "opacity",
+          "kind": "property",
+          "type": "number",
+          "required": false,
+          "description": null
         }
       ],
       "structuredRows": []
@@ -903,7 +948,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 47,
+        "line": 53,
         "column": 1
       },
       "exportPaths": [
@@ -917,6 +962,13 @@
           "kind": "property",
           "type": "string",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "opacity",
+          "kind": "property",
+          "type": "number",
+          "required": false,
           "description": null
         },
         {
@@ -1001,7 +1053,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 66,
+        "line": 74,
         "column": 1
       },
       "exportPaths": [
@@ -1038,7 +1090,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 57,
+        "line": 65,
         "column": 1
       },
       "exportPaths": [
@@ -1084,7 +1136,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 85,
+        "line": 93,
         "column": 1
       },
       "exportPaths": [
@@ -1116,7 +1168,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 103,
+        "line": 111,
         "column": 1
       },
       "exportPaths": [
@@ -1248,7 +1300,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 144,
+        "line": 152,
         "column": 1
       },
       "exportPaths": [
@@ -1288,7 +1340,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 140,
+        "line": 148,
         "column": 1
       },
       "exportPaths": [
@@ -1348,7 +1400,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 142,
+        "line": 150,
         "column": 1
       },
       "exportPaths": [
@@ -1370,7 +1422,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 113,
+        "line": 121,
         "column": 1
       },
       "exportPaths": [
@@ -1488,7 +1540,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 91,
+        "line": 99,
         "column": 1
       },
       "exportPaths": [
@@ -1534,7 +1586,7 @@
       "modulePath": "src/types/maps.ts",
       "sourceLocation": {
         "filePath": "src/types/maps.ts",
-        "line": 97,
+        "line": 105,
         "column": 1
       },
       "exportPaths": [
@@ -1713,7 +1765,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/toAppleMapsOverlays.ts",
-        "line": 6,
+        "line": 7,
         "column": 1
       }
     },
@@ -1725,6 +1777,17 @@
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/toExpoCameraPosition.ts",
         "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "toExpoMapsColor",
+      "description": "Encode overlay opacity in the color passed to Expo Maps, which has no separate opacity input.\nTranslucent `#RRGGBB` colors become `#RRGGBBAA`. Opaque colors and other notations are unchanged.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/toExpoMapsColor.ts",
+        "line": 7,
         "column": 1
       }
     },
@@ -1757,7 +1820,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/toGoogleMapsOverlays.ts",
-        "line": 6,
+        "line": 7,
         "column": 1
       }
     },
@@ -1790,8 +1853,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/toMapLibrePolygonProps.ts",
-        "line": 4,
+        "line": 5,
         "column": 1
+      }
+    },
+    {
+      "name": "paint",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts",
+        "line": 41,
+        "column": 11
       }
     },
     {
@@ -1801,7 +1875,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts",
-        "line": 4,
+        "line": 5,
         "column": 1
       }
     },
@@ -1879,6 +1953,17 @@
       "sourceLocation": {
         "filePath": "src/features/map-view/domain/resolveMarkerArtwork.ts",
         "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveOverlayOpacity",
+      "description": "Resolve a portable overlay opacity into a finite alpha from `0` to `1`, defaulting to opaque.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map-view/domain/resolveOverlayOpacity.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -2191,6 +2276,11 @@
         "sourcePath": "src/features/map-view/adapters/toAppleMapsOverlays.ts"
       },
       {
+        "fromPath": "src/features/map-view/adapters/toAppleMapsOverlays.ts",
+        "toPath": "src/features/map-view/adapters/toExpoMapsColor.ts",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsOverlays.ts"
+      },
+      {
         "fromPath": "src/features/map-view/adapters/toExpoCameraPosition.test.ts",
         "toPath": "src/features/map-view/adapters/toExpoCameraPosition.ts",
         "sourcePath": "src/features/map-view/adapters/toExpoCameraPosition.test.ts"
@@ -2199,6 +2289,16 @@
         "fromPath": "src/features/map-view/adapters/toExpoCameraPosition.ts",
         "toPath": "src/types/maps.ts",
         "sourcePath": "src/features/map-view/adapters/toExpoCameraPosition.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toExpoMapsColor.test.ts",
+        "toPath": "src/features/map-view/adapters/toExpoMapsColor.ts",
+        "sourcePath": "src/features/map-view/adapters/toExpoMapsColor.test.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toExpoMapsColor.ts",
+        "toPath": "src/features/map-view/domain/resolveOverlayOpacity.ts",
+        "sourcePath": "src/features/map-view/adapters/toExpoMapsColor.ts"
       },
       {
         "fromPath": "src/features/map-view/adapters/toGoogleMapsInteractionProps.test.ts",
@@ -2228,6 +2328,11 @@
       {
         "fromPath": "src/features/map-view/adapters/toGoogleMapsOverlays.ts",
         "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsOverlays.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toGoogleMapsOverlays.ts",
+        "toPath": "src/features/map-view/adapters/toExpoMapsColor.ts",
         "sourcePath": "src/features/map-view/adapters/toGoogleMapsOverlays.ts"
       },
       {
@@ -2266,6 +2371,11 @@
         "sourcePath": "src/features/map-view/adapters/toMapLibrePolygonProps.ts"
       },
       {
+        "fromPath": "src/features/map-view/adapters/toMapLibrePolygonProps.ts",
+        "toPath": "src/features/map-view/domain/resolveOverlayOpacity.ts",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolygonProps.ts"
+      },
+      {
         "fromPath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts",
         "toPath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts",
         "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts"
@@ -2273,6 +2383,11 @@
       {
         "fromPath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts",
         "toPath": "src/types/maps.ts",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts",
+        "toPath": "src/features/map-view/domain/resolveOverlayOpacity.ts",
         "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts"
       },
       {
@@ -2334,6 +2449,11 @@
         "fromPath": "src/features/map-view/domain/resolveMarkerArtwork.ts",
         "toPath": "src/types/maps.ts",
         "sourcePath": "src/features/map-view/domain/resolveMarkerArtwork.ts"
+      },
+      {
+        "fromPath": "src/features/map-view/domain/resolveOverlayOpacity.test.ts",
+        "toPath": "src/features/map-view/domain/resolveOverlayOpacity.ts",
+        "sourcePath": "src/features/map-view/domain/resolveOverlayOpacity.test.ts"
       }
     ],
     "calls": [
@@ -2716,6 +2836,12 @@
         "sourcePath": "src/features/map-view/adapters/toAppleMapsOverlays.test.ts"
       },
       {
+        "fromSymbol": "src/features/map-view/adapters/toAppleMapsOverlays.ts",
+        "toSymbol": "toExpoMapsColor",
+        "callExpression": "toExpoMapsColor",
+        "sourcePath": "src/features/map-view/adapters/toAppleMapsOverlays.ts"
+      },
+      {
         "fromSymbol": "src/features/map-view/adapters/toExpoCameraPosition.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -2738,6 +2864,36 @@
         "toSymbol": "toExpoCameraPosition",
         "callExpression": "toExpoCameraPosition",
         "sourcePath": "src/features/map-view/adapters/toExpoCameraPosition.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toExpoMapsColor.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/map-view/adapters/toExpoMapsColor.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toExpoMapsColor.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/map-view/adapters/toExpoMapsColor.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toExpoMapsColor.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/map-view/adapters/toExpoMapsColor.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toExpoMapsColor.test.ts",
+        "toSymbol": "toExpoMapsColor",
+        "callExpression": "toExpoMapsColor",
+        "sourcePath": "src/features/map-view/adapters/toExpoMapsColor.test.ts"
+      },
+      {
+        "fromSymbol": "toExpoMapsColor",
+        "toSymbol": "resolveOverlayOpacity",
+        "callExpression": "resolveOverlayOpacity",
+        "sourcePath": "src/features/map-view/adapters/toExpoMapsColor.ts"
       },
       {
         "fromSymbol": "src/features/map-view/adapters/toGoogleMapsInteractionProps.test.ts",
@@ -2818,6 +2974,12 @@
         "sourcePath": "src/features/map-view/adapters/toGoogleMapsOverlays.test.ts"
       },
       {
+        "fromSymbol": "src/features/map-view/adapters/toGoogleMapsOverlays.ts",
+        "toSymbol": "toExpoMapsColor",
+        "callExpression": "toExpoMapsColor",
+        "sourcePath": "src/features/map-view/adapters/toGoogleMapsOverlays.ts"
+      },
+      {
         "fromSymbol": "src/features/map-view/adapters/toMapLibreInteractionProps.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -2896,6 +3058,12 @@
         "sourcePath": "src/features/map-view/adapters/toMapLibrePolygonProps.test.ts"
       },
       {
+        "fromSymbol": "toMapLibrePolygonProps",
+        "toSymbol": "resolveOverlayOpacity",
+        "callExpression": "resolveOverlayOpacity",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolygonProps.ts"
+      },
+      {
         "fromSymbol": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -2918,6 +3086,24 @@
         "toSymbol": "toMapLibrePolylineProps",
         "callExpression": "toMapLibrePolylineProps",
         "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts"
+      },
+      {
+        "fromSymbol": "paint",
+        "toSymbol": "toMapLibrePolylineProps",
+        "callExpression": "toMapLibrePolylineProps",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts",
+        "toSymbol": "paint",
+        "callExpression": "paint",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.test.ts"
+      },
+      {
+        "fromSymbol": "toMapLibrePolylineProps",
+        "toSymbol": "resolveOverlayOpacity",
+        "callExpression": "resolveOverlayOpacity",
+        "sourcePath": "src/features/map-view/adapters/toMapLibrePolylineProps.ts"
       },
       {
         "fromSymbol": "src/features/map-view/adapters/toMapLibreViewState.test.ts",
@@ -3050,6 +3236,24 @@
         "toSymbol": "resolveMarkerArtwork",
         "callExpression": "resolveMarkerArtwork",
         "sourcePath": "src/features/map-view/domain/resolveMarkerArtwork.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/domain/resolveOverlayOpacity.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/map-view/domain/resolveOverlayOpacity.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/domain/resolveOverlayOpacity.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/map-view/domain/resolveOverlayOpacity.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/map-view/domain/resolveOverlayOpacity.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/map-view/domain/resolveOverlayOpacity.test.ts"
       }
     ],
     "typeReferences": [

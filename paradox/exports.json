@@ -101,7 +101,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 81,
+      "line": 89,
       "column": 1
     },
     "exportPaths": [
@@ -133,7 +133,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 75,
+      "line": 83,
       "column": 1
     },
     "exportPaths": [
@@ -216,7 +216,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 89,
+      "line": 97,
       "column": 1
     },
     "exportPaths": [
@@ -253,6 +253,13 @@
         "type": "string",
         "required": true,
         "description": null
+      },
+      {
+        "name": "opacity",
+        "kind": "property",
+        "type": "number",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -268,7 +275,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 47,
+      "line": 53,
       "column": 1
     },
     "exportPaths": [
@@ -282,6 +289,13 @@
         "kind": "property",
         "type": "string",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "opacity",
+        "kind": "property",
+        "type": "number",
+        "required": false,
         "description": null
       },
       {
@@ -366,7 +380,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 66,
+      "line": 74,
       "column": 1
     },
     "exportPaths": [
@@ -403,7 +417,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 57,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
@@ -449,7 +463,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 85,
+      "line": 93,
       "column": 1
     },
     "exportPaths": [
@@ -481,7 +495,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 103,
+      "line": 111,
       "column": 1
     },
     "exportPaths": [
@@ -613,7 +627,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 144,
+      "line": 152,
       "column": 1
     },
     "exportPaths": [
@@ -653,7 +667,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 140,
+      "line": 148,
       "column": 1
     },
     "exportPaths": [
@@ -713,7 +727,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 142,
+      "line": 150,
       "column": 1
     },
     "exportPaths": [
@@ -735,7 +749,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 113,
+      "line": 121,
       "column": 1
     },
     "exportPaths": [
@@ -853,7 +867,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 91,
+      "line": 99,
       "column": 1
     },
     "exportPaths": [
@@ -899,7 +913,7 @@
     "modulePath": "src/types/maps.ts",
     "sourceLocation": {
       "filePath": "src/types/maps.ts",
-      "line": 97,
+      "line": 105,
       "column": 1
     },
     "exportPaths": [

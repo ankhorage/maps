@@ -33,7 +33,7 @@ Source: `src/types/maps.ts:8:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:81:1`
+Source: `src/types/maps.ts:89:1`
 
 ### Members
 
@@ -45,7 +45,7 @@ Source: `src/types/maps.ts:81:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:75:1`
+Source: `src/types/maps.ts:83:1`
 
 ### Members
 
@@ -72,7 +72,7 @@ Source: `src/types/maps.ts:3:1`
 
 Kind: `unknown`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:89:1`
+Source: `src/types/maps.ts:97:1`
 
 ## MapFillStyle
 
@@ -85,18 +85,20 @@ Source: `src/types/maps.ts:42:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | color | property | `string` | yes |  |
+| opacity | property | `number` | no |  |
 
 ## MapLineStyle
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:47:1`
+Source: `src/types/maps.ts:53:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | color | property | `string` | yes |  |
+| opacity | property | `number` | no |  |
 | width | property | `number` | no |  |
 
 ## MapMarker
@@ -119,7 +121,7 @@ Source: `src/types/maps.ts:15:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:66:1`
+Source: `src/types/maps.ts:74:1`
 
 ### Members
 
@@ -132,7 +134,7 @@ Source: `src/types/maps.ts:66:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:57:1`
+Source: `src/types/maps.ts:65:1`
 
 ### Members
 
@@ -146,7 +148,7 @@ Source: `src/types/maps.ts:57:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:85:1`
+Source: `src/types/maps.ts:93:1`
 
 ### Members
 
@@ -158,7 +160,7 @@ Source: `src/types/maps.ts:85:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:103:1`
+Source: `src/types/maps.ts:111:1`
 
 ### Members
 
@@ -199,7 +201,7 @@ Source: `src/types/maps.ts:34:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:144:1`
+Source: `src/types/maps.ts:152:1`
 
 ### Members
 
@@ -212,7 +214,7 @@ Source: `src/types/maps.ts:144:1`
 
 Kind: `unknown`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:140:1`
+Source: `src/types/maps.ts:148:1`
 
 ## MapView
 
@@ -232,13 +234,13 @@ Reject rendering when the host did not select a browser or React Native package 
 
 Kind: `unknown`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:142:1`
+Source: `src/types/maps.ts:150:1`
 
 ## MapViewProps
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:113:1`
+Source: `src/types/maps.ts:121:1`
 
 ### Members
 
@@ -261,7 +263,7 @@ Source: `src/types/maps.ts:113:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:91:1`
+Source: `src/types/maps.ts:99:1`
 
 ### Members
 
@@ -275,7 +277,7 @@ Source: `src/types/maps.ts:91:1`
 
 Kind: `type`
 Module: `src/types/maps.ts`
-Source: `src/types/maps.ts:97:1`
+Source: `src/types/maps.ts:105:1`
 
 ### Members
 
