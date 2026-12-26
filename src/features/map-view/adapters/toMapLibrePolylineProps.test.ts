@@ -36,4 +36,13 @@ describe('toMapLibrePolylineProps', () => {
       },
     });
   });
+
+  test('maps opacity into line paint without passing through invalid numbers', () => {
+    const paint = (opacity: number) =>
+      toMapLibrePolylineProps({ id: 'drain', coordinates: [], line: { color: '#0055aa', opacity } })
+        .lineLayer.paint;
+
+    expect(paint(0.25)).toEqual({ 'line-color': '#0055aa', 'line-opacity': 0.25 });
+    expect(paint(Number.NaN)).toEqual({ 'line-color': '#0055aa', 'line-opacity': 1 });
+  });
 });

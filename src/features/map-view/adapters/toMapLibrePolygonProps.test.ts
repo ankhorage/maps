@@ -47,3 +47,17 @@ describe('toMapLibrePolygonProps', () => {
     });
   });
 });
+
+describe('toMapLibrePolygonProps opacity', () => {
+  test('maps zero and fractional opacity into independent fill and outline paint', () => {
+    const { fillLayer, lineLayer } = toMapLibrePolygonProps({
+      id: 'catchment',
+      coordinates: [],
+      fill: { color: '#b8d5ff', opacity: 0.5 },
+      line: { color: '#2673dd', opacity: 0 },
+    });
+
+    expect(fillLayer.paint).toEqual({ 'fill-color': '#b8d5ff', 'fill-opacity': 0.5 });
+    expect(lineLayer?.paint).toEqual({ 'line-color': '#2673dd', 'line-opacity': 0 });
+  });
+});

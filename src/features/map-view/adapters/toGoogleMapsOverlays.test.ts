@@ -35,4 +35,21 @@ describe('toGoogleMapsOverlays', () => {
       polylines: [{ id: 'drain', coordinates, color: '#0055aa' }],
     });
   });
+
+  test('encodes independent fill, outline and polyline opacity in the colors', () => {
+    const overlays = toGoogleMapsOverlays(
+      [
+        {
+          id: 'catchment',
+          coordinates,
+          fill: { color: '#b8d5ff', opacity: 0.5 },
+          line: { color: '#2673dd', opacity: 0 },
+        },
+      ],
+      [{ id: 'drain', coordinates, line: { color: '#0055aa', opacity: 0.25 } }],
+    );
+
+    expect(overlays.polygons?.[0]).toMatchObject({ color: '#b8d5ff80', lineColor: '#2673dd00' });
+    expect(overlays.polylines?.[0]).toMatchObject({ color: '#0055aa40' });
+  });
 });

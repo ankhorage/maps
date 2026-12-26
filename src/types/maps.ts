@@ -41,12 +41,20 @@ export interface MapPolyline {
 /** Provider-independent solid fill styling. Colors use the common `#RRGGBB` notation. */
 export interface MapFillStyle {
   readonly color: string;
+  /**
+   * Fill alpha from `0` (transparent) to `1` (opaque). Defaults to `1`. Finite values outside the
+   * range are clamped to it; non-finite values count as `1`. Apple Maps and Google Maps apply it in
+   * steps of 1/255 and only to `#RRGGBB` colors.
+   */
+  readonly opacity?: number;
 }
 
 /** Provider-independent solid line styling. Width is expressed in display points. */
 export interface MapLineStyle {
   readonly color: string;
   readonly width?: number;
+  /** Line alpha, independent of the fill. Same range and rules as `MapFillStyle.opacity`. */
+  readonly opacity?: number;
 }
 
 /**

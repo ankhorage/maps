@@ -1,4 +1,5 @@
 import type { MapPolygon } from '../../../types/maps.js';
+import { resolveOverlayOpacity } from '../domain/resolveOverlayOpacity.js';
 
 /*** Map a portable polygon into its MapLibre source, fill layer and optional outline layer. */
 export function toMapLibrePolygonProps(polygon: MapPolygon) {
@@ -17,7 +18,12 @@ export function toMapLibrePolygonProps(polygon: MapPolygon) {
     fillLayer: {
       id: `${sourceId}:fill`,
       type: 'fill' as const,
-      paint: { 'fill-color': polygon.fill.color },
+      paint: {
+        'fill-color': polygon.fill.color,
+        ...(polygon.fill.opacity === undefined
+          ? {}
+          : { 'fill-opacity': resolveOverlayOpacity(polygon.fill.opacity) }),
+      },
     },
     lineLayer:
       polygon.line === undefined
@@ -28,6 +34,9 @@ export function toMapLibrePolygonProps(polygon: MapPolygon) {
             paint: {
               'line-color': polygon.line.color,
               ...(polygon.line.width === undefined ? {} : { 'line-width': polygon.line.width }),
+              ...(polygon.line.opacity === undefined
+                ? {}
+                : { 'line-opacity': resolveOverlayOpacity(polygon.line.opacity) }),
             },
           },
   };

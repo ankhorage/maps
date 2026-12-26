@@ -1,6 +1,7 @@
 import type { AppleMaps } from 'expo-maps';
 
 import type { MapPolygon, MapPolyline } from '../../../types/maps.js';
+import { toExpoMapsColor } from './toExpoMapsColor.js';
 
 /*** Map portable polygon and polyline overlays into Apple Maps overlay props. */
 export function toAppleMapsOverlays(
@@ -11,18 +12,18 @@ export function toAppleMapsOverlays(
     polygons: polygons.map(({ id, coordinates, fill, line }) => ({
       id,
       coordinates: coordinates.map((coordinate) => ({ ...coordinate })),
-      color: fill.color,
+      color: toExpoMapsColor(fill.color, fill.opacity),
       ...(line === undefined
         ? {}
         : {
-            lineColor: line.color,
+            lineColor: toExpoMapsColor(line.color, line.opacity),
             ...(line.width === undefined ? {} : { lineWidth: line.width }),
           }),
     })),
     polylines: polylines.map(({ id, coordinates, line }) => ({
       id,
       coordinates: coordinates.map((coordinate) => ({ ...coordinate })),
-      color: line.color,
+      color: toExpoMapsColor(line.color, line.opacity),
       ...(line.width === undefined ? {} : { width: line.width }),
     })),
   };
